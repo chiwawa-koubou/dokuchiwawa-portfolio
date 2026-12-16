@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>サンプル｜オンライン講座LP（架空）</title>
+<style>
+:root{--ink:#2b2b26;--muted:#6d6d63;--bg:#fbfaf5;--paper:#fff;--yellow:#f2c94c;--dark:#2b2b26;--line:#e4e1d2}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;overflow-x:hidden}
+.wrap{width:min(1000px,calc(100% - 40px));margin:auto}
+.marquee{background:var(--dark);color:#fff;overflow:hidden;white-space:nowrap;padding:9px 0;font-size:13px;letter-spacing:.12em}
+.marquee span{display:inline-block;padding-right:48px;animation:flow 22s linear infinite}
+@keyframes flow{to{transform:translateX(-100%)}}
+header{border-bottom:1px solid var(--line);background:var(--paper)}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:15px 0}
+.logo{font-weight:700}.btn{display:inline-block;background:var(--dark);color:#fff;text-decoration:none;font-weight:700;padding:12px 24px;border-radius:999px;transition:transform .2s,background .25s}
+.btn:hover{transform:translateY(-2px);background:#45453c}
+.hero{padding:72px 0 64px;position:relative}
+.blob{position:absolute;border-radius:50%;background:#f6e7b8;opacity:.65;animation:drift 9s ease-in-out infinite alternate}
+.b1{width:280px;height:280px;right:-90px;top:20px}.b2{width:150px;height:150px;left:-60px;bottom:10px;animation-delay:-4s}
+@keyframes drift{from{transform:translateY(0)}to{transform:translateY(26px)}}
+.hero-in{position:relative;max-width:720px}
+.kicker{display:inline-block;background:var(--yellow);font-weight:700;padding:4px 14px;border-radius:999px;font-size:13px}
+h1{font-size:clamp(32px,5.4vw,54px);line-height:1.35;margin:22px 0 18px}
+.lead{color:#4c4c44;margin:0 0 30px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px;padding:0;list-style:none}
+.meta li{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 15px;font-size:14px}
+.numbers{background:var(--dark);color:#fff;padding:44px 0}
+.num-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
+.num strong{display:block;font-size:46px;line-height:1.2}
+.num span{color:#cfcfc2;font-size:13px}
+section{padding:64px 0}
+h2{font-size:29px;margin:0 0 10px}.sub{color:var(--muted);margin:0 0 34px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+.curriculum{display:grid;gap:14px}
+.lesson{display:grid;grid-template-columns:110px 1fr;gap:24px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;transition:transform .25s,border-color .25s}
+.lesson:hover{transform:translateY(-4px);border-color:#cfc9ae}
+.lesson b{color:#9a7b12}.lesson h3{margin:0 0 6px}.lesson p{margin:0;color:var(--muted);font-size:14px}
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:30px;transition:transform .25s,border-color .25s}
+.plan:hover{transform:translateY(-5px)}
+.plan.hot{border:3px solid var(--yellow)}
+.plan h3{margin:0 0 8px}.plan strong{font-size:36px}
+.plan ul{color:var(--muted);padding-left:1.2em}
+details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:19px 23px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700}details p{color:var(--muted);margin:10px 0 0}
+.cta{text-align:center;background:#f6e7b8}
+footer{padding:28px 0;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:760px){.wrap{width:calc(100% - 32px)}.hero{padding:50px 0}.num-grid,.price-grid{grid-template-columns:1fr}.lesson{grid-template-columns:1fr;gap:6px}section{padding:48px 0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* --- portfolio polish --- */
+.pf-bar{background:#2c3336;color:#e8eeee;font-size:12px;text-align:center;padding:7px 16px;letter-spacing:.04em}
+.pf-bar a{color:#fff;font-weight:700;text-underline-offset:3px}
+header a{white-space:nowrap}
+h1,h2,h3{text-wrap:balance}
+div,article,section,li{min-width:0}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #7fb8ae;outline-offset:2px}
+
+.num strong{white-space:nowrap}
+@media(max-width:760px){.num-grid{gap:14px}.lesson{grid-template-columns:1fr;gap:8px}}
+.num strong span{font-size:inherit;color:inherit}
+
+/* motion polish: unified easing / tap feedback */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+.reveal,.rv{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+a,button,summary{-webkit-tap-highlight-color:transparent}
+button:active,.btn:active{transform:scale(.98)}
+.card,.item,.dish,.stat,.lesson,.plan,.fix,.lift{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
+.acc .body{transition:grid-template-rows .4s var(--ease)}
+.track{transition:transform .55s var(--ease)}
+.replay{min-height:42px;padding:10px 22px;border:2px solid var(--teal,#176b63);color:var(--teal,#176b63);transition:background .25s var(--ease),color .25s var(--ease),transform .2s var(--ease)}
+.replay:hover{background:var(--teal,#176b63);color:#fff;transform:translateY(-1px)}
+.replay:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.bars i{height:var(--h,auto)}}
+</style></head><body>
+<div class="pf-bar">自主制作サンプル（架空）｜<a href="../index.html">ポートフォリオへ戻る</a></div>
+
+<div class="marquee" aria-hidden="true"><span>次回開講 2027年1月15日　｜　定員20名　｜　録画視聴あり　｜　課題添削つき　｜　</span><span>次回開講 2027年1月15日　｜　定員20名　｜　録画視聴あり　｜　課題添削つき　｜　</span></div>
+<header><div class="wrap hd"><div class="logo">ことばの教室 オンライン</div><a class="btn" href="#apply">申し込む</a></div></header>
+<main>
+<div class="hero"><div class="blob b1"></div><div class="blob b2"></div><div class="wrap hero-in">
+<span class="kicker">全6回・オンライン開催</span>
+<h1>伝わる文章は、<br>型から作れる。</h1>
+<p class="lead">仕事のメール、企画書、SNSの投稿文。書く前に決めることと、書いた後に直す順番を、課題添削つきで身につける講座です。</p>
+<ul class="meta"><li>毎週木曜 20:00–21:30</li><li>録画視聴 3か月</li><li>課題添削 全3回</li></ul>
+<a class="btn" href="#apply">受講を申し込む</a>
+</div></div>
+
+<div class="numbers"><div class="wrap num-grid">
+<div class="num"><strong><span data-count="480">480</span>名</strong><span>これまでの受講者</span></div>
+<div class="num"><strong><span data-count="92">92</span>％</strong><span>「仕事で使えた」と回答</span></div>
+<div class="num"><strong><span data-count="6">6</span>回</strong><span>1回90分の講義</span></div>
+</div></div>
+
+<section><div class="wrap">
+<h2 class="reveal">カリキュラム</h2><p class="sub reveal">各回、講義のあとに短い演習があります。</p>
+<div class="curriculum">
+<article class="lesson reveal"><b>第1回</b><div><h3>書く前に決める3つのこと</h3><p>読み手、目的、読後にしてほしい行動を先に決めます。</p></div></article>
+<article class="lesson reveal"><b>第2回</b><div><h3>結論から書く構成</h3><p>長い文章でも迷子にならない、見出しと段落の作り方。</p></div></article>
+<article class="lesson reveal"><b>第3回</b><div><h3>伝わる言葉の選び方</h3><p>抽象的な表現を、具体的な数字と行動に置き換えます。</p></div></article>
+<article class="lesson reveal"><b>第4回</b><div><h3>直す順番</h3><p>構成、段落、文の順に直すと、推敲が短時間で終わります。</p></div></article>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2 class="reveal">受講料</h2><p class="sub reveal">どちらも録画視聴と資料が含まれます。</p>
+<div class="price-grid">
+<div class="plan reveal"><h3>通常受講</h3><strong>29,800円</strong><ul><li>講義 全6回</li><li>録画視聴 3か月</li><li>資料データ</li></ul></div>
+<div class="plan hot reveal"><h3>添削つき受講</h3><strong>39,800円</strong><ul><li>講義 全6回</li><li>録画視聴 3か月</li><li>課題添削 全3回</li><li>質問チャット</li></ul></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2 class="reveal">よくある質問</h2><p class="sub reveal">申し込み前の疑問にお答えします。</p>
+<details class="reveal"><summary>当日参加できない回があります</summary><p>録画を3か月視聴できます。課題の提出期限も、録画視聴後に合わせられます。</p></details>
+<details class="reveal"><summary>文章が苦手でも大丈夫ですか？</summary><p>はい。型に当てはめるところから始めるので、経験は問いません。</p></details>
+<details class="reveal"><summary>支払い方法を教えてください</summary><p>クレジットカードと銀行振込に対応しています。</p></details>
+</div></section>
+
+<section class="cta" id="apply"><div class="wrap">
+<h2>次回は2027年1月15日開講</h2>
+<p class="sub">定員20名。添削つきは先着10名です。</p>
+<a class="btn" href="mailto:example@example.com?subject=講座申し込み">メールで申し込む</a>
+</div></section>
+</main>
+<footer><div class="wrap">ことばの教室 オンライン（架空の講座です）<br>このページは自主制作サンプルです。生成画像・写真は使わず、マーキー、カウントアップ、スクロールリビールなどの動きを実装しています。</div></footer>
+<script>
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>reduced?el.classList.add('show'):io.observe(el));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+ if(!e.isIntersecting)return;cio.unobserve(e.target);
+ const goal=+e.target.dataset.count;if(reduced){e.target.textContent=goal;return}
+ const t0=performance.now();
+ const tick=t=>{const p=Math.min(1,(t-t0)/1200);e.target.textContent=Math.round(goal*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};
+ requestAnimationFrame(tick);
+}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+</script></body></html>

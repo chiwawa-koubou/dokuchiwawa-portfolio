@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アニメーション見本カタログ｜どくちわわ工房</title>
+<style>
+:root{--ink:#2c3336;--muted:#68757c;--line:#dde4e7;--teal:#176b63;--pale:#edf4f2;--sand:#f3ead8;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:var(--ink);line-height:1.75;background:#fcfdfd}
+.wrap{width:min(1040px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:16px}
+.logo{font-weight:700}.back{color:var(--teal);text-decoration:none;font-weight:700;font-size:14px;position:relative}
+.back:after{content:"";position:absolute;left:0;bottom:-3px;width:100%;height:2px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.back:hover:after{transform:scaleX(1)}
+.hero{padding:58px 0 26px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.4;margin:0 0 16px}
+.lead{color:var(--muted);max-width:700px}
+.price-note{background:var(--pale);border-radius:16px;padding:22px 26px;margin:30px 0 8px}
+.price-note ul{margin:8px 0 0;padding-left:1.2em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:36px 0 70px}
+.demo{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px;overflow:hidden}
+.demo.wide{grid-column:1/-1}
+.demo h2{font-size:19px;margin:0 0 6px}
+.use{color:var(--muted);font-size:14px;margin:0 0 18px}
+.stage{background:#f7f9f9;border:1px dashed #c9d4d8;border-radius:14px;padding:26px;min-height:150px;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:18px}
+.fee{font-size:13px;font-weight:700;color:var(--teal);background:var(--pale);border-radius:999px;padding:5px 13px;white-space:nowrap}
+.replay{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:border-color .25s,transform .2s}
+.replay:hover{border-color:var(--teal);transform:translateY(-1px)}
+/* reveal */
+.rv{opacity:0;transform:translateY(26px)}
+.play .rv{animation:rise .8s ease forwards}
+.play .rv:nth-child(2){animation-delay:.15s}.play .rv:nth-child(3){animation-delay:.3s}
+@keyframes rise{to{opacity:1;transform:none}}
+.rv-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 22px;margin:6px;font-weight:700}
+/* chars */
+.chars{font-size:30px;font-weight:700;letter-spacing:.08em}
+.chars span{display:inline-block;opacity:0;transform:translateY(14px)}
+.play .chars span{animation:rise .5s ease forwards}
+/* count */
+.count{font-size:52px;font-weight:700;line-height:1.2}
+/* marquee */
+.marquee{width:100%;overflow:hidden;white-space:nowrap;background:var(--ink);color:#fff;border-radius:10px;padding:12px 0;letter-spacing:.12em}
+.marquee span{display:inline-block;padding-right:44px}
+.play .marquee span{animation:flow 9s linear infinite}
+@keyframes flow{to{transform:translateX(-100%)}}
+/* underline + button */
+.ulink{font-weight:700;text-decoration:none;color:var(--ink);position:relative;padding-bottom:4px}
+.ulink:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.ulink:hover:after{transform:scaleX(1)}
+.btn{display:inline-block;background:var(--teal);color:#fff;border:0;border-radius:999px;padding:14px 30px;font:inherit;font-weight:700;cursor:pointer;transition:transform .2s,background .25s}
+.btn:hover{transform:translateY(-3px);background:#11544d}
+.btn:active{transform:translateY(0) scale(.98)}
+/* card */
+.lift{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;width:min(320px,100%);text-align:left;transition:transform .3s,box-shadow .3s}
+.lift:hover{transform:translateY(-8px);box-shadow:0 18px 34px rgba(44,51,54,.14)}
+.lift h3{margin:0 0 8px}.lift p{margin:0;color:var(--muted);font-size:14px}
+/* accordion */
+.acc{width:min(460px,100%);text-align:left;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.acc button{width:100%;display:flex;justify-content:space-between;border:0;background:none;font:inherit;font-weight:700;padding:17px 20px;cursor:pointer}
+.acc .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.acc.open .body{grid-template-rows:1fr}
+.acc .inner{overflow:hidden}.acc p{margin:0;padding:0 20px 18px;color:var(--muted)}
+.acc .icon{transition:transform .3s}.acc.open .icon{transform:rotate(45deg)}
+/* tabs */
+.tabs{width:min(480px,100%)}
+.tablist{display:flex;border-bottom:1px solid var(--line)}
+.tablist button{flex:1;border:0;background:none;font:inherit;font-weight:700;padding:12px;cursor:pointer;color:var(--muted);position:relative}
+.tablist button:after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:3px;background:var(--teal);transform:scaleX(0);transition:transform .3s}
+.tablist button[aria-selected="true"]{color:var(--ink)}
+.tablist button[aria-selected="true"]:after{transform:scaleX(1)}
+.panel{display:none;padding:22px 6px;color:var(--muted)}
+.panel.active{display:block;animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* carousel */
+.carousel{width:min(520px,100%)}
+.view{overflow:hidden;border-radius:14px}
+.track{display:flex;transition:transform .55s ease}
+.slide{flex:0 0 100%;padding:44px 28px;font-weight:700;font-size:20px}
+.slide small{display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:8px}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.dots button{width:11px;height:11px;border-radius:50%;border:0;background:#c9d4d8;cursor:pointer;padding:0;transition:background .25s,transform .25s}
+.dots button[aria-current="true"]{background:var(--teal);transform:scale(1.25)}
+/* before after */
+.compare{position:relative;width:min(560px,100%);border-radius:14px;overflow:hidden;--pos:50%;text-align:left}
+.layer{padding:34px;min-height:210px}
+.before{background:#efefec;color:#5a5a55}
+.after{position:absolute;inset:0;background:var(--pale);clip-path:inset(0 0 0 var(--pos))}
+.handle{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:var(--teal);transform:translateX(-50%);pointer-events:none}
+.handle:after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+/* hamburger */
+.burger-demo{width:min(380px,100%);text-align:left}
+.burger{border:1px solid var(--line);background:#fff;border-radius:9px;width:46px;height:42px;cursor:pointer}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);margin:4px auto;transition:transform .3s,opacity .3s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.menu{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 18px;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s,transform .25s}
+.menu.open{opacity:1;transform:none;pointer-events:auto}
+.menu a{display:block;padding:11px 0;color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+.menu a:last-child{border-bottom:0}
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:20px}
+.modal.open{display:grid}
+.modal .bg{position:absolute;inset:0;background:rgba(44,51,54,.5);animation:fadein .3s ease}
+.modal .box{position:relative;background:#fff;border-radius:18px;padding:34px;width:min(420px,100%);animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+/* loading */
+.spinner{width:52px;height:52px;border-radius:50%;border:5px solid var(--pale);border-top-color:var(--teal)}
+.play .spinner{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.skel{width:min(380px,100%);display:grid;gap:12px}
+.skel i{display:block;height:16px;border-radius:8px;background:linear-gradient(90deg,#e6ecec 25%,#f4f8f8 50%,#e6ecec 75%);background-size:200% 100%}
+.play .skel i{animation:shimmer 1.4s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+/* background shapes + parallax */
+.bgstage{background:var(--sand)}
+.shape{position:absolute;border-radius:50%;background:#e2d2ae;opacity:.8}
+.sh1{width:170px;height:170px;right:-40px;top:-50px}
+.sh2{width:100px;height:100px;left:-25px;bottom:-35px;background:#cfe0da}
+.play .shape{animation:drift 6s ease-in-out infinite alternate}
+.play .sh2{animation-delay:-3s}
+@keyframes drift{from{transform:translateY(0)}to{transform:translateY(24px)}}
+.para{position:relative;width:min(480px,100%);height:190px}
+.para .far,.para .near{position:absolute;border-radius:14px;padding:18px 22px;font-weight:700;transition:transform .2s ease-out}
+.para .far{left:0;top:18px;background:#dfe9e6;color:#4c625c}
+.para .near{right:0;bottom:14px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 28px rgba(44,51,54,.12)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+@media(max-width:760px){.wrap{width:calc(100% - 32px)}.grid{grid-template-columns:1fr}.stage{padding:22px 18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv,.chars span{opacity:1;transform:none}}
+
+/* --- catalog v2 --- */
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 0 8px}
+.demo{min-width:0;border-radius:12px}
+.stage{border-radius:10px}
+.cat-head{margin:56px 0 22px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.cat-head:first-of-type{margin-top:40px}
+.cat-head .en{color:var(--teal);font-weight:700;letter-spacing:.16em;font-size:12px;margin:0 0 6px}
+.cat-head h2{font-size:24px;margin:0 0 6px}
+.cat-head h2 .fee-big{color:var(--teal);white-space:nowrap}
+.cat-head p{color:var(--muted);margin:0;max-width:720px;font-size:14px}
+.cat-nav{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 4px}
+.cat-nav a{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:700;transition:border-color .25s,color .25s}
+.cat-nav a:hover{border-color:var(--teal);color:var(--teal)}
+.price-note{border-radius:12px}
+.price-note table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+.price-note th,.price-note td{padding:10px 0;border-bottom:1px solid #d5e2dd;text-align:left;vertical-align:top}
+.price-note tr:last-child th,.price-note tr:last-child td{border-bottom:0}
+.price-note td{text-align:right;font-weight:700;white-space:nowrap;padding-left:20px}
+.price-note th{font-weight:400}
+.price-note th small{display:block;color:var(--muted);font-size:13px}
+.price-note .total{margin:16px 0 0;color:#3d4c52;font-size:14px}
+.demo h2 .num{color:var(--teal);font-size:13px;letter-spacing:.1em;display:block;margin-bottom:4px}
+.carousel-nav{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.carousel-nav button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 18px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:border-color .25s}
+.carousel-nav button:hover{border-color:var(--teal)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #7fb8ae;outline-offset:2px}
+.logo{white-space:nowrap}.back{white-space:nowrap}
+h1{text-wrap:balance}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.price-note{padding:20px}.cat-head h2{font-size:21px}}
+.stage>*{max-width:100%}
+
+/* motion polish: unified easing / tap feedback */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+.reveal,.rv{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+a,button,summary{-webkit-tap-highlight-color:transparent}
+button:active,.btn:active{transform:scale(.98)}
+.card,.item,.dish,.stat,.lesson,.plan,.fix,.lift{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
+.acc .body{transition:grid-template-rows .4s var(--ease)}
+.track{transition:transform .55s var(--ease)}
+.replay{min-height:42px;padding:10px 22px;border:2px solid var(--teal,#176b63);color:var(--teal,#176b63);transition:background .25s var(--ease),color .25s var(--ease),transform .2s var(--ease)}
+.replay:hover{background:var(--teal,#176b63);color:#fff;transform:translateY(-1px)}
+.replay:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.bars i{height:var(--h,auto)}}
+
+/* award-motion v1 */
+.lm{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.lm>span{display:block;transform:translateY(112%);transition:transform 1s cubic-bezier(.22,1,.36,1)}
+.lm:nth-of-type(2)>span{transition-delay:.12s}
+.play .lm>span{transform:none}
+.bigtype{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.35;text-align:left}
+.para-scroll{position:relative;width:min(480px,100%);height:190px}
+.para-scroll .far2,.para-scroll .near2{position:absolute;border-radius:14px;padding:18px 22px;font-weight:700;will-change:transform}
+.para-scroll .far2{left:0;top:16px;background:#dfe9e6;color:#4c625c;transform:translateY(calc(var(--p,0)*36px))}
+.para-scroll .near2{right:0;bottom:12px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 28px rgba(44,51,54,.12);transform:translateY(calc(var(--p,0)*-30px)) rotate(calc(-2deg + var(--p,0)*4deg))}
+.flipstage{transition:background .6s ease,color .6s ease;width:100%}
+.flipstage .flipword{font-size:34px;font-weight:700;letter-spacing:.06em}
+.swatches{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.swatches button{width:42px;height:42px;border-radius:50%;border:2px solid #fff;outline:1px solid var(--line);cursor:pointer}
+.swatches button[aria-pressed="true"]{outline:2px solid var(--teal)}
+.bigword{overflow:hidden;white-space:nowrap;width:100%;font-size:clamp(44px,8vw,84px);font-weight:700;line-height:1.1;color:transparent;-webkit-text-stroke:1.5px #9db8b1;text-align:left}
+.bigword span{display:inline-block;transform:translateX(calc(var(--p,0)*-16%));will-change:transform}
+.stickybox{width:min(520px,100%);height:230px;overflow-y:auto;border:1px solid var(--line);border-radius:14px;text-align:left;background:#f3ead8}
+.stickybox .s-hero{position:sticky;top:0;padding:44px 28px;font-size:26px;font-weight:700;line-height:1.45}
+.stickybox .s-body{position:relative;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -12px 30px rgba(44,51,54,.12);padding:28px;min-height:260px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.lm>span{transform:none;transition:none}.para-scroll .far2,.para-scroll .near2,.bigword span{transform:none}.flipstage{transition:none}}
+
+</style></head><body>
+<header><div class="wrap hd"><div class="logo">どくちわわ工房</div><a class="back" href="../index.html">ポートフォリオへ戻る</a></div></header>
+<main class="wrap">
+<div class="hero">
+<h1>アニメーション<br>見本カタログ</h1>
+<p class="lead">コーディングに追加できる動きの見本です。すべて実際に動きます。「もう一度再生」で繰り返し確認できます。派手すぎず、業種の雰囲気に合う動きを選んで実装します。</p>
+<div class="price-note"><strong>追加料金の目安</strong>
+<table>
+<tr><th>基本コーディングに含む<small>ホバー下線、ボタン、カードの浮き上がりなど軽い動き</small></th><td>追加なし</td></tr>
+<tr><th>スクロールアニメーション一式<small>スクロールリビール、大きな見出し、視差、背景色の切り替え、横に流れる大きな文字、固定ヒーローなど</small></th><td>+4,000円</td></tr>
+<tr><th>動く部品<small>カルーセル、タブ、アコーディオン、モーダル、比較スライダーなど</small></th><td>1点 +2,000円</td></tr>
+<tr><th>アニメーション全部入りパック<small>スクロール一式（大きな見出し・視差・背景色の切り替えなどを含む）と動く部品をまとめて</small></th><td>+8,000円</td></tr>
+</table>
+<p class="total">たとえば、LPコーディング15,000円に全部入りを付けると<strong>23,000円〜</strong>、スクロール一式だけなら<strong>19,000円〜</strong>です。下の見本は料金区分ごとに並べてあります。</p>
+</div>
+<nav class="cat-nav" aria-label="料金区分">
+<a href="#cat-basic">基本に含む</a><a href="#cat-scroll">スクロール一式 +4,000円</a><a href="#cat-parts">動く部品 1点 +2,000円</a><a href="#cat-all">全部入り +8,000円</a>
+</nav>
+</div>
+
+
+<div class="cat-head" id="cat-basic"><p class="en">INCLUDED</p><h2>基本料金に含む動き <span class="fee-big">追加料金なし</span></h2><p>ホバーの変化程度の軽い動きは、基本コーディング（LP 15,000円〜）に含みます。</p></div>
+<div class="grid">
+<article class="demo">
+<h2><span class="num">見本 01</span>ホバー下線・ボタン</h2><p class="use">基本コーディングに含まれる軽い動きです。リンクとボタンに触れてみてください。</p>
+<div class="stage"><div style="display:grid;gap:24px;justify-items:center"><a class="ulink" href="#" onclick="return false">メニューリンク</a><button class="btn">申し込む</button></div></div>
+<div class="foot"><span class="fee">基本料金に含む</span><span></span></div>
+</article>
+<article class="demo">
+<h2><span class="num">見本 02</span>カードの浮き上がり</h2><p class="use">料金プランやサービス一覧で、選べる感じを出します。</p>
+<div class="stage"><div class="lift"><h3>スタンダードプラン</h3><p>カードにカーソルを乗せると、少し浮き上がります。</p></div></div>
+<div class="foot"><span class="fee">基本料金に含む</span><span></span></div>
+</article>
+</div>
+<div class="cat-head" id="cat-scroll"><p class="en">SCROLL SET</p><h2>スクロールアニメーション一式 <span class="fee-big">+4,000円</span></h2><p>ページをスクロールしたときに起きる動きを、まとめて付けます。LPや会社サイトでよく使う組み合わせです。</p></div>
+<div class="grid">
+<article class="demo" data-demo>
+<h2><span class="num">見本 01</span>スクロールリビール</h2><p class="use">下へスクロールしたときに、要素が順に現れます。LPや会社サイトの基本の動きです。</p>
+<div class="stage"><div><span class="rv-box rv">見出し</span><span class="rv-box rv">本文</span><span class="rv-box rv">ボタン</span></div></div>
+<div class="foot"><span class="fee">スクロール一式 +4,000円</span><button class="replay">もう一度再生</button></div>
+</article>
+<article class="demo" data-demo>
+<h2><span class="num">見本 02</span>文字の1文字ずつ表示</h2><p class="use">トップの見出しに使うと、最初の一言が印象に残ります。</p>
+<div class="stage"><div class="chars" data-chars>伝わるページを。</div></div>
+<div class="foot"><span class="fee">スクロール一式 +4,000円</span><button class="replay">もう一度再生</button></div>
+</article>
+<article class="demo" data-demo>
+<h2><span class="num">見本 03</span>数字のカウントアップ</h2><p class="use">実績数、受講者数、満足度など、数字を見せたい場所に。</p>
+<div class="stage"><div><div class="count"><span data-count="480">480</span>名</div><div style="color:var(--muted)">これまでの受講者</div></div></div>
+<div class="foot"><span class="fee">スクロール一式 +4,000円</span><button class="replay">もう一度再生</button></div>
+</article>
+<article class="demo" data-demo>
+<h2><span class="num">見本 04</span>背景図形のゆっくりした動き</h2><p class="use">写真がなくても、画面に静かな動きが出ます。</p>
+<div class="stage bgstage"><div class="shape sh1"></div><div class="shape sh2"></div><strong style="position:relative">見出しテキスト</strong></div>
+<div class="foot"><span class="fee">スクロール一式 +4,000円</span><button class="replay">もう一度再生</button></div>
+</article>
+<article class="demo" data-demo>
+<h2><span class="num">見本 05</span>大きな見出しの行リビール</h2><p class="use">トップの大きな見出しが、行ごとに下からせり上がります。食堂・サロン・ピラティスの作例で使っています。</p>
+<div class="stage"><div class="bigtype"><span class="lm"><span>旬の魚と、</span></span><span class="lm"><span>炊きたてのごはん。</span></span></div></div>
+<div class="foot"><span class="fee">スクロール一式 +4,000円</span><button class="replay">もう一度再生</button></div>
+</article>
+<article class="demo wide" data-award-scroll>
+<h2><span class="num">見本 06</span>スクロール連動パララックス</h2><p class="use">このページをスクロールすると、手前と奥の要素が違う速さで動き、少し回転します。ピラティスとEC商品ページの作例で使っています。</p>
+<div class="stage"><div class="para-scroll">
+<div class="far2">奥の要素</div>
+<div class="near2">手前のカード</div>
+</div></div>
+<div class="foot"><span class="fee">スクロール一式 +4,000円</span><span></span></div>
+</article>
+<article class="demo">
+<h2><span class="num">見本 07</span>背景色が切り替わるセクション</h2><p class="use">色を選ぶと画面全体の色がなめらかに変わります。実際のページでは、スクロールでセクションに入ったときに切り替えることもできます。EC商品ページとサロンの作例で使っています。</p>
+<div class="stage flipstage" id="flipStage" style="background:#e9dfcd"><div>
+<div class="flipword" id="flipWord">生成り</div>
+<div class="swatches">
+<button style="background:#efe6d2" data-bg="#e9dfcd" data-name="生成り" aria-pressed="true" aria-label="生成り"></button>
+<button style="background:#77806d" data-bg="#dde0d2" data-name="カーキ" aria-pressed="false" aria-label="カーキ"></button>
+<button style="background:#3c4652" data-bg="#d7dde6" data-name="ネイビー" aria-pressed="false" aria-label="ネイビー"></button>
+</div></div></div>
+<div class="foot"><span class="fee">スクロール一式 +4,000円</span><span></span></div>
+</article>
+<article class="demo" data-award-scroll>
+<h2><span class="num">見本 08</span>横に流れる大きな文字</h2><p class="use">スクロールに合わせて、輪郭だけの大きな英字が横に流れます。EC商品ページの作例で使っています。</p>
+<div class="stage"><div class="bigword" aria-hidden="true"><span>CANVAS TOTE&nbsp;—&nbsp;CANVAS TOTE&nbsp;—&nbsp;</span></div></div>
+<div class="foot"><span class="fee">スクロール一式 +4,000円</span><span></span></div>
+</article>
+<article class="demo wide">
+<h2><span class="num">見本 09</span>固定ヒーローに重なるスクロール</h2><p class="use">下の枠の中をスクロールしてみてください。最初の画面が固定されたまま、次の内容が上にかぶさってきます。食堂の作例で使っています。</p>
+<div class="stage"><div class="stickybox" tabindex="0" aria-label="固定ヒーローの見本（枠内スクロール）">
+<div class="s-hero">旬の魚と、<br>炊きたてのごはん。</div>
+<div class="s-body"><strong style="color:var(--ink)">お品書き</strong><p>本日の焼き魚定食　1,280円</p><p>鶏の唐揚げ定食　1,150円</p><p>刺身盛り合わせ　1,680円</p><p>〆の鯛茶漬け　980円</p></div>
+</div></div>
+<div class="foot"><span class="fee">スクロール一式 +4,000円</span><span></span></div>
+</article>
+</div>
+<div class="cat-head" id="cat-parts"><p class="en">PARTS</p><h2>動く部品 <span class="fee-big">1点 +2,000円</span></h2><p>押したり切り替えたりできる部品です。必要なものだけ、1点から追加できます。</p></div>
+<div class="grid">
+<article class="demo wide">
+<h2><span class="num">見本 01</span>カルーセル／スライダー</h2><p class="use">商品画像やお知らせを、順に切り替えて見せます。下の丸ボタンで切り替えられます。</p>
+<div class="stage"><div class="carousel">
+<div class="view"><div class="track" id="track">
+<div class="slide" style="background:#e9dfcd">正面<small>商品の全体像</small></div>
+<div class="slide" style="background:#dfe5dc">持ち手<small>肩にかけられる長さ</small></div>
+<div class="slide" style="background:#e7e2da">収納例<small>A4ファイルが入ります</small></div>
+</div></div>
+<div class="carousel-nav"><button id="prevSlide">← 前へ</button><button id="nextSlide">次へ →</button></div>
+<div class="dots" id="dots"><button aria-current="true" aria-label="1枚目"></button><button aria-current="false" aria-label="2枚目"></button><button aria-current="false" aria-label="3枚目"></button></div>
+</div></div>
+<div class="foot"><span class="fee">動く部品 1点 +2,000円</span><span></span></div>
+</article>
+<article class="demo">
+<h2><span class="num">見本 02</span>タブ切り替え</h2><p class="use">商品詳細、サイズ、配送など、情報を分けて見せる部品です。</p>
+<div class="stage"><div class="tabs">
+<div class="tablist"><button aria-selected="true" data-p="tp1">詳細</button><button aria-selected="false" data-p="tp2">サイズ</button><button aria-selected="false" data-p="tp3">配送</button></div>
+<div class="panel active" id="tp1">厚手の帆布を使ったトートバッグです。</div>
+<div class="panel" id="tp2">幅38cm × 高さ32cm × マチ13cm</div>
+<div class="panel" id="tp3">2営業日以内に発送します。</div>
+</div></div>
+<div class="foot"><span class="fee">動く部品 1点 +2,000円</span><span></span></div>
+</article>
+<article class="demo">
+<h2><span class="num">見本 03</span>アコーディオン</h2><p class="use">よくある質問など、長い文章を畳んで見せる部品です。</p>
+<div class="stage"><div class="acc" id="acc"><button aria-expanded="false">無料期間はありますか？<span class="icon">＋</span></button><div class="body"><div class="inner"><p>14日間、すべての機能を無料で試せます。</p></div></div></div></div>
+<div class="foot"><span class="fee">動く部品 1点 +2,000円</span><span></span></div>
+</article>
+<article class="demo">
+<h2><span class="num">見本 04</span>モーダル</h2><p class="use">申し込み確認や、画像の拡大表示などに使います。</p>
+<div class="stage"><button class="btn" id="openModal">モーダルを開く</button></div>
+<div class="foot"><span class="fee">動く部品 1点 +2,000円</span><span></span></div>
+</article>
+<article class="demo">
+<h2><span class="num">見本 05</span>ハンバーガーメニュー</h2><p class="use">スマホ表示のメニューです。ボタンを押すと開閉します。</p>
+<div class="stage"><div class="burger-demo">
+<button class="burger" id="burger" aria-expanded="false" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+<div class="menu" id="menu"><a href="#" onclick="return false">料金表</a><a href="#" onclick="return false">よくある質問</a><a href="#" onclick="return false">お問い合わせ</a></div>
+</div></div>
+<div class="foot"><span class="fee">動く部品 1点 +2,000円</span><span></span></div>
+</article>
+<article class="demo wide">
+<h2><span class="num">見本 06</span>ビフォーアフター比較</h2><p class="use">修正前後、施工前後などを、バーを動かして比べられます。</p>
+<div class="stage"><div class="compare" id="compare">
+<div class="layer before"><strong>修正前</strong><p>文字が小さく、情報が本文に埋もれています。</p></div>
+<div class="layer after"><strong>修正後</strong><p>見出しを大きくし、大事な情報を整理しました。</p></div>
+<div class="handle" aria-hidden="true"></div>
+<input type="range" id="range" min="0" max="100" value="50" aria-label="比較位置">
+</div></div>
+<div class="foot"><span class="fee">動く部品 1点 +2,000円</span><span></span></div>
+</article>
+<article class="demo" data-demo>
+<h2><span class="num">見本 07</span>マーキー（流れる帯）</h2><p class="use">開催日やキャンペーンなど、繰り返し見せたいお知らせに。</p>
+<div class="stage"><div class="marquee"><span>次回開講 2027年1月15日　｜　定員20名　｜　録画視聴あり　｜　</span><span>次回開講 2027年1月15日　｜　定員20名　｜　録画視聴あり　｜　</span></div></div>
+<div class="foot"><span class="fee">動く部品 1点 +2,000円</span><button class="replay">もう一度再生</button></div>
+</article>
+<article class="demo" data-demo>
+<h2><span class="num">見本 08</span>ローディング</h2><p class="use">読み込み中の表示です。待ち時間の不安を減らします。</p>
+<div class="stage"><div style="display:grid;gap:22px;justify-items:center"><div class="spinner" aria-hidden="true"></div><div class="skel" aria-hidden="true"><i style="width:100%"></i><i style="width:78%"></i><i style="width:56%"></i></div></div></div>
+<div class="foot"><span class="fee">動く部品 1点 +2,000円</span><button class="replay">もう一度再生</button></div>
+</article>
+</div>
+<div class="cat-head" id="cat-all"><p class="en">ALL IN ONE</p><h2>アニメーション全部入りパック <span class="fee-big">+8,000円</span></h2><p>スクロール一式と動く部品をまとめて付けます。大きな見出しや視差、背景色の切り替えなど、スクロール一式の動きもすべて含みます。</p></div>
+<div class="grid">
+<article class="demo wide">
+<h2><span class="num">見本 01</span>視差っぽい動き</h2><p class="use">カーソルの動きに合わせて、手前と奥が少しずれて動きます。スマホでは無効にできます。</p>
+<div class="stage" id="paraStage"><div class="para">
+<div class="far" id="far">奥の要素</div>
+<div class="near" id="near">手前のカード</div>
+</div></div>
+<div class="foot"><span class="fee">全部入りパック +8,000円</span><span></span></div>
+</article>
+
+</div>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="bg" id="modalBg"></div>
+<div class="box"><h2 id="modalTitle" style="margin-top:0">申し込みを受け付けました</h2>
+<p style="color:var(--muted)">確認メールをお送りします。これは見本のモーダルです。</p>
+<button class="btn" id="closeModal">閉じる</button></div>
+</div>
+
+<footer><div class="wrap">どくちわわ工房　アニメーション見本カタログ<br>このページは自主制作サンプルです（掲載の店舗・講座名などは架空です）。生成画像・写真は使っていません。動きを減らす設定（prefers-reduced-motion）ではアニメーションを止めます。</div></footer>
+<script>
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// chars split
+document.querySelectorAll('[data-chars]').forEach(el=>{
+ const text=el.textContent;el.textContent='';
+ [...text].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.style.animationDelay=(i*0.07)+'s';el.appendChild(s)});
+});
+// count up
+function countUp(el){
+ const goal=+el.dataset.count;
+ if(reduced){el.textContent=goal;return}
+ const t0=performance.now();
+ const tick=t=>{const p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(goal*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};
+ requestAnimationFrame(tick);
+}
+// demo play / replay
+document.querySelectorAll('[data-demo]').forEach(demo=>{
+ const play=()=>{demo.classList.remove('play');void demo.offsetWidth;demo.classList.add('play');
+   demo.querySelectorAll('[data-count]').forEach(countUp);};
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){play();io.unobserve(demo)}}),{threshold:.25,rootMargin:'0px 0px -10% 0px'});
+ io.observe(demo);
+ const btn=demo.querySelector('.replay');if(btn)btn.onclick=play;
+});
+// accordion
+const acc=document.getElementById('acc');
+acc.querySelector('button').onclick=e=>{const open=acc.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',open)};
+// tabs
+document.querySelectorAll('.tablist button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tablist button').forEach(x=>x.setAttribute('aria-selected','false'));
+ b.setAttribute('aria-selected','true');
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.p));
+});
+// carousel
+const track=document.getElementById('track'),dots=[...document.querySelectorAll('#dots button')];
+let cur=0;
+const go=i=>{cur=(i+dots.length)%dots.length;track.style.transform=`translateX(-${cur*100}%)`;dots.forEach((x,j)=>x.setAttribute('aria-current',cur===j))};
+dots.forEach((d,i)=>d.onclick=()=>go(i));
+document.getElementById('prevSlide').onclick=()=>go(cur-1);
+document.getElementById('nextSlide').onclick=()=>go(cur+1);
+// compare
+const compare=document.getElementById('compare'),range=document.getElementById('range');
+range.addEventListener('input',()=>compare.style.setProperty('--pos',range.value+'%'));
+// hamburger
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.onclick=()=>{const open=menu.classList.toggle('open');burger.setAttribute('aria-expanded',open)};
+// modal
+const modal=document.getElementById('modal');
+document.getElementById('openModal').onclick=()=>modal.classList.add('open');
+const close=()=>modal.classList.remove('open');
+document.getElementById('closeModal').onclick=close;
+document.getElementById('modalBg').onclick=close;
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+// parallax
+const stage=document.getElementById('paraStage'),far=document.getElementById('far'),near=document.getElementById('near');
+if(!reduced&&matchMedia('(hover:hover)').matches){
+ stage.addEventListener('mousemove',e=>{
+  const r=stage.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  far.style.transform=`translate(${x*10}px,${y*8}px)`;
+  near.style.transform=`translate(${x*-16}px,${y*-12}px)`;
+ });
+ stage.addEventListener('mouseleave',()=>{far.style.transform='';near.style.transform=''});
+}
+</script>
+<script>
+/* award-motion v1: catalog demos */
+(function(){
+ var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var els=[].slice.call(document.querySelectorAll('[data-award-scroll]'));
+ if(!reduced&&els.length){
+  var ticking=false;
+  var update=function(){ticking=false;els.forEach(function(el){
+   var r=el.getBoundingClientRect(),vh=innerHeight||1;
+   var p=Math.max(0,Math.min(1,(vh-r.top)/(vh+r.height)));
+   el.style.setProperty('--p',p.toFixed(3));})};
+  var onScroll=function(){if(!ticking){ticking=true;requestAnimationFrame(update)}};
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);update();
+ }
+ var stage=document.getElementById('flipStage'),word=document.getElementById('flipWord');
+ document.querySelectorAll('.swatches button').forEach(function(b){
+  b.addEventListener('click',function(){
+   document.querySelectorAll('.swatches button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+   b.setAttribute('aria-pressed','true');
+   stage.style.background=b.dataset.bg;word.textContent=b.dataset.name;
+  });
+ });
+})();
+</script>
+</body></html>

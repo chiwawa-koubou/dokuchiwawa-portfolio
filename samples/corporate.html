@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>サンプル｜株式会社サンプル製作所（架空）</title>
+<style>
+:root{--ink:#1f2a33;--muted:#5f6f7a;--navy:#1d3a52;--steel:#e8eef2;--line:#d3dde3;--orange:#c96a1e}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:var(--ink);line-height:1.75}
+.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+.topbar{background:var(--navy);color:#cfe0ec;font-size:12px;padding:7px 0}
+header{border-bottom:1px solid var(--line)}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:16px}
+.logo{font-weight:700;font-size:19px}.logo small{display:block;font-size:11px;color:var(--muted);letter-spacing:.14em}
+nav{display:flex;gap:26px;font-size:14px}nav a{color:inherit;text-decoration:none}
+.btn{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;padding:12px 24px;border-radius:6px}
+.hero{background:var(--steel);padding:70px 0}
+.hero h1{font-size:clamp(30px,4.6vw,46px);line-height:1.4;margin:0 0 18px}
+.hero p{color:#3d4f5c;max-width:640px;margin:0 0 30px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.stat{background:#fff;border-top:4px solid var(--navy);padding:22px}
+.stat strong{display:block;font-size:34px;line-height:1.2}
+.stat span{color:var(--muted);font-size:13px}
+section{padding:64px 0}
+h2{font-size:28px;margin:0 0 10px}.sub{color:var(--muted);margin:0 0 34px}
+.biz{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border:1px solid var(--line);border-radius:10px;padding:28px}
+.card .no{color:var(--orange);font-weight:700;letter-spacing:.1em;font-size:13px}
+.card h3{margin:10px 0 8px}.card p{margin:0;color:var(--muted);font-size:14px}
+.news{border-top:1px solid var(--line)}
+.news div{display:flex;gap:28px;padding:16px 0;border-bottom:1px solid var(--line)}
+.news time{color:var(--muted);white-space:nowrap}
+.tag{background:var(--steel);border-radius:4px;padding:1px 10px;font-size:12px;white-space:nowrap;height:fit-content}
+.company{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+dl{margin:0}dl div{display:flex;gap:20px;border-bottom:1px solid var(--line);padding:12px 0}
+dt{width:96px;color:var(--muted);flex:none}dd{margin:0}
+footer{background:var(--navy);color:#cfe0ec;padding:36px 0;font-size:13px}
+@media(max-width:760px){.wrap{width:calc(100% - 32px)}nav{display:none}.hero{padding:48px 0}.stats,.biz,.company{grid-template-columns:1fr}section{padding:48px 0}.news div{flex-wrap:wrap;gap:8px 16px}}
+
+/* animation pack */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal.show{opacity:1;transform:none}
+a.btn,.btn{transition:transform .2s,background .25s}
+a.btn:hover,.btn:hover{transform:translateY(-2px)}
+nav a{position:relative}
+nav a:after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav a:hover:after{transform:scaleX(1)}
+.card,.item,.dish,.stat{transition:transform .25s}
+.card:hover,.item:hover,.stat:hover{transform:translateY(-5px)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* --- portfolio polish --- */
+.pf-bar{background:#2c3336;color:#e8eeee;font-size:12px;text-align:center;padding:7px 16px;letter-spacing:.04em}
+.pf-bar a{color:#fff;font-weight:700;text-underline-offset:3px}
+header a{white-space:nowrap}
+h1,h2,h3{text-wrap:balance}
+div,article,section,li{min-width:0}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #7fb8ae;outline-offset:2px}
+
+.stat strong{white-space:nowrap}
+@media(max-width:760px){
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .stat{padding:16px 12px}
+ .stat strong{font-size:19px}
+ .stat span{font-size:12px}
+ .topbar .wrap{flex-wrap:wrap}
+}
+
+/* motion polish: unified easing / tap feedback */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+.reveal,.rv{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+a,button,summary{-webkit-tap-highlight-color:transparent}
+button:active,.btn:active{transform:scale(.98)}
+.card,.item,.dish,.stat,.lesson,.plan,.fix,.lift{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
+.acc .body{transition:grid-template-rows .4s var(--ease)}
+.track{transition:transform .55s var(--ease)}
+.replay{min-height:42px;padding:10px 22px;border:2px solid var(--teal,#176b63);color:var(--teal,#176b63);transition:background .25s var(--ease),color .25s var(--ease),transform .2s var(--ease)}
+.replay:hover{background:var(--teal,#176b63);color:#fff;transform:translateY(-1px)}
+.replay:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.bars i{height:var(--h,auto)}}
+</style></head><body>
+<div class="pf-bar">自主制作サンプル（架空）｜<a href="../index.html">ポートフォリオへ戻る</a></div>
+
+<div class="topbar"><div class="wrap">金属部品の試作・小ロット生産　｜　お見積もりは無料です</div></div>
+<header><div class="wrap hd"><div class="logo">株式会社サンプル製作所<small>SAMPLE SEISAKUSHO CO., LTD.</small></div>
+<nav><a href="#business">事業内容</a><a href="#news">お知らせ</a><a href="#company">会社概要</a></nav>
+<a class="btn" href="#contact">お問い合わせ</a></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<h1>図面1枚から、<br>試作部品をお作りします。</h1>
+<p>切削加工を中心に、試作から小ロット生産まで対応。納期と価格は、図面を確認して2営業日以内にお答えします。</p>
+<a class="btn" href="#contact">見積もりを依頼する</a>
+<div class="stats">
+<div class="stat"><strong>最短3日</strong><span>試作部品の納期目安</span></div>
+<div class="stat"><strong>1個から</strong><span>小ロット・単品対応</span></div>
+<div class="stat"><strong>2営業日</strong><span>見積もり回答の目安</span></div>
+</div>
+</div></div>
+
+<section id="business"><div class="wrap">
+<h2>事業内容</h2><p class="sub">アルミ、ステンレス、鉄、樹脂の加工に対応しています。</p>
+<div class="biz">
+<article class="card"><div class="no">01</div><h3>試作部品の製作</h3><p>開発段階の部品を1個から製作します。形状の相談にも対応します。</p></article>
+<article class="card"><div class="no">02</div><h3>小ロット生産</h3><p>月産10〜500個程度の生産に対応。検査成績書の発行も可能です。</p></article>
+<article class="card"><div class="no">03</div><h3>治具・金型部品</h3><p>生産現場で使う治具や、補修部品の製作を行います。</p></article>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2 id="news">お知らせ</h2><p class="sub">営業日や設備に関するお知らせです。</p>
+<div class="news">
+<div><time>2026年12月10日</time><span class="tag">営業</span><span>年末年始の営業日について</span></div>
+<div><time>2026年11月18日</time><span class="tag">設備</span><span>マシニングセンタを1台増設しました</span></div>
+<div><time>2026年10月02日</time><span class="tag">お知らせ</span><span>見積もりフォームを更新しました</span></div>
+</div></div></section>
+
+<section id="company" style="background:#f4f7f9"><div class="wrap">
+<h2>会社概要</h2><p class="sub">架空の会社のサンプルページです。</p>
+<div class="company">
+<dl>
+<div><dt>会社名</dt><dd>株式会社サンプル製作所</dd></div>
+<div><dt>所在地</dt><dd>架空県架空市1-2-3</dd></div>
+<div><dt>設立</dt><dd>2008年4月</dd></div>
+<div><dt>従業員数</dt><dd>18名</dd></div>
+</dl>
+<div id="contact">
+<h3 style="margin-top:0">お問い合わせ</h3>
+<p style="color:var(--muted)">図面データ（PDF、DXF、STEP）と希望納期をお送りください。</p>
+<a class="btn" href="mailto:example@example.com?subject=見積もり依頼">メールで相談する</a>
+</div>
+</div></div></section>
+</main>
+<footer><div class="wrap">株式会社サンプル製作所（架空の会社です）<br>このページは自主制作サンプルです。生成画像・写真は使わず、文字とCSSだけで構成しています。</div></footer>
+
+<script>
+(function(){
+ var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var targets=document.querySelectorAll('section,.card,.item,.stat,.dish,.set,.price-box,.note,details');
+ targets.forEach(function(el){el.classList.add('reveal')});
+ if(reduced){targets.forEach(function(el){el.classList.add('show')});return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+ targets.forEach(function(el){io.observe(el)});
+})();
+</script>
+</body></html>

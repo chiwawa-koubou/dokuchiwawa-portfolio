@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>サンプル｜EC商品ページ 帆布トート（架空）</title>
+<style>
+:root{--ink:#2c2c2c;--muted:#737373;--line:#e2e2e2;--bg:#fff;--soft:#f5f2ec;--accent:#8a5a2b}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:var(--ink);line-height:1.75}
+.wrap{width:min(1040px,calc(100% - 40px));margin:auto}
+header{border-bottom:1px solid var(--line)}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo{font-weight:700;letter-spacing:.14em}
+.cart{font-size:14px;color:var(--muted)}
+.crumb{font-size:13px;color:var(--muted);padding:18px 0}
+.product{display:grid;grid-template-columns:1fr 1fr;gap:52px;padding-bottom:64px}
+.gallery{position:relative}
+.slide{display:none;aspect-ratio:1;border-radius:18px;place-items:center;text-align:center;padding:32px}
+.slide.active{display:grid;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.s1{background:#e9dfcd}.s2{background:#dfe5dc}.s3{background:#e7e2da}
+.bag{width:190px;height:220px;margin:auto;position:relative}
+.bag:before{content:"";position:absolute;inset:42px 0 0;background:#f7f1e3;border:3px solid #b49b72;border-radius:6px 6px 14px 14px}
+.bag:after{content:"";position:absolute;left:42px;right:42px;top:0;height:86px;border:9px solid #8a5a2b;border-bottom:0;border-radius:60px 60px 0 0}
+.slide p{color:var(--muted);margin:18px 0 0;font-size:14px}
+.thumbs{display:flex;gap:10px;margin-top:14px}
+.thumbs button{flex:1;padding:11px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;font:inherit;transition:border-color .25s,background .25s}
+.thumbs button[aria-selected="true"]{border-color:var(--accent);background:var(--soft);font-weight:700}
+h1{font-size:30px;line-height:1.45;margin:0 0 12px}
+.stars{color:#c98a1b;letter-spacing:.12em}
+.price{font-size:32px;font-weight:700;margin:18px 0 4px}
+.price small{font-size:14px;color:var(--muted);font-weight:400}
+.ship{color:var(--muted);font-size:14px;margin:0 0 26px}
+.label{font-weight:700;font-size:14px;margin:22px 0 10px}
+.colors{display:flex;gap:10px}
+.colors button{width:44px;height:44px;border-radius:50%;border:2px solid #fff;outline:1px solid var(--line);cursor:pointer;transition:transform .2s,outline-color .2s}
+.colors button:hover{transform:translateY(-3px)}
+.colors button[aria-pressed="true"]{outline:2px solid var(--accent)}
+.qty{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.qty button{width:44px;height:46px;border:0;background:#fff;font-size:20px;cursor:pointer}
+.qty output{width:52px;display:grid;place-items:center;font-weight:700}
+.buy{display:block;width:100%;margin-top:28px;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:17px;font:inherit;font-weight:700;cursor:pointer;transition:transform .2s,background .25s}
+.buy:hover{background:#000;transform:translateY(-2px)}
+.note{color:var(--muted);font-size:13px;text-align:center}
+.tabs{border-top:1px solid var(--line);padding:52px 0 70px}
+.tablist{display:flex;gap:8px;border-bottom:1px solid var(--line)}
+.tablist button{border:0;background:none;font:inherit;font-weight:700;padding:13px 20px;cursor:pointer;position:relative;color:var(--muted)}
+.tablist button:after{content:"";position:absolute;left:16px;right:16px;bottom:-1px;height:3px;background:var(--accent);transform:scaleX(0);transition:transform .3s}
+.tablist button[aria-selected="true"]{color:var(--ink)}
+.tablist button[aria-selected="true"]:after{transform:scaleX(1)}
+.panel{display:none;padding:28px 4px;color:#454545}
+.panel.active{display:block;animation:fade .35s ease}
+table{border-collapse:collapse;width:min(560px,100%)}
+th,td{border-bottom:1px solid var(--line);padding:11px 8px;text-align:left}
+th{width:150px;color:var(--muted);font-weight:400}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+@media(max-width:760px){.wrap{width:calc(100% - 32px)}.product{grid-template-columns:1fr;gap:34px}.tablist button{padding:12px 10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* --- portfolio polish --- */
+.pf-bar{background:#2c3336;color:#e8eeee;font-size:12px;text-align:center;padding:7px 16px;letter-spacing:.04em}
+.pf-bar a{color:#fff;font-weight:700;text-underline-offset:3px}
+header a{white-space:nowrap}
+h1,h2,h3{text-wrap:balance}
+div,article,section,li{min-width:0}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #7fb8ae;outline-offset:2px}
+
+.product{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.thumbs button{min-width:0;white-space:nowrap}
+.buy{white-space:nowrap}
+@media(max-width:760px){.product{grid-template-columns:minmax(0,1fr)}.thumbs button{padding:11px 4px;font-size:14px}}
+.thumbs{width:100%}.thumbs button{flex:1 1 0}
+
+/* motion polish: unified easing / tap feedback */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+.reveal,.rv{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+a,button,summary{-webkit-tap-highlight-color:transparent}
+button:active,.btn:active{transform:scale(.98)}
+.card,.item,.dish,.stat,.lesson,.plan,.fix,.lift{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
+.acc .body{transition:grid-template-rows .4s var(--ease)}
+.track{transition:transform .55s var(--ease)}
+.replay{min-height:42px;padding:10px 22px;border:2px solid var(--teal,#176b63);color:var(--teal,#176b63);transition:background .25s var(--ease),color .25s var(--ease),transform .2s var(--ease)}
+.replay:hover{background:var(--teal,#176b63);color:#fff;transform:translateY(-1px)}
+.replay:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.bars i{height:var(--h,auto)}}
+
+/* award-motion v1 */
+.lm{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.lm>span{display:block;transform:translateY(112%);transition:transform 1s cubic-bezier(.22,1,.36,1)}
+.lm:nth-of-type(2)>span{transition-delay:.12s}
+body.award-on .lm>span{transform:none}
+@media(prefers-reduced-motion:reduce){.lm>span{transform:none;transition:none}}
+
+body{overflow-x:hidden}
+.bigword{overflow:hidden;white-space:nowrap;font-size:clamp(56px,11vw,132px);font-weight:700;letter-spacing:.04em;line-height:1.05;color:transparent;-webkit-text-stroke:1.5px #c9b48c}
+.bigword span{display:inline-block;transform:translateX(calc(var(--p,0)*-18%));will-change:transform}
+.slide{transition:background .6s ease}
+.bag{transform:rotate(calc(-3deg + var(--p,0)*6deg)) scale(calc(.96 + var(--p,0)*.08));transition:transform .15s linear}
+.bag:before{transition:background .6s ease,border-color .6s ease}
+body[data-color="カーキ"] .s1{background:#dde0d2}body[data-color="カーキ"] .s2{background:#e4e6da}body[data-color="カーキ"] .s3{background:#d8dccb}
+body[data-color="カーキ"] .bag:before{background:#a9b198;border-color:#77806d}
+body[data-color="ネイビー"] .s1{background:#d7dde6}body[data-color="ネイビー"] .s2{background:#e1e7ee}body[data-color="ネイビー"] .s3{background:#ccd6e2}
+body[data-color="ネイビー"] .bag:before{background:#5a6a7d;border-color:#3c4652}
+@media(min-width:761px){.gallery{position:sticky;top:24px;align-self:start}}
+@media(prefers-reduced-motion:reduce){.bigword span,.bag{transform:none}}
+
+</style></head><body>
+<div class="pf-bar">自主制作サンプル（架空）｜<a href="../index.html">ポートフォリオへ戻る</a></div>
+
+<header><div class="wrap hd"><div class="logo">KURASHI STORE</div><div class="cart">カート（0）</div></div></header>
+<main class="wrap">
+<p class="crumb">トップ ＞ バッグ ＞ トートバッグ</p>
+<div class="bigword" data-award-scroll aria-hidden="true"><span>CANVAS TOTE&nbsp;—&nbsp;CANVAS TOTE&nbsp;—&nbsp;</span></div>
+<div class="product" data-award-scroll>
+<div class="gallery">
+<div class="slide s1 active"><div><div class="bag" aria-hidden="true"></div><p>正面（CSS図形による商品イメージ）</p></div></div>
+<div class="slide s2"><div><div class="bag" aria-hidden="true"></div><p>持ち手は肩にかけられる長さです</p></div></div>
+<div class="slide s3"><div><div class="bag" aria-hidden="true"></div><p>A4ファイルと13インチPCが入ります</p></div></div>
+<div class="thumbs" role="tablist" aria-label="商品画像の切り替え">
+<button aria-selected="true">正面</button><button aria-selected="false">持ち手</button><button aria-selected="false">収納例</button>
+</div>
+</div>
+
+<div>
+<h1><span class="lm"><span>厚手帆布のトートバッグ</span></span><span class="lm"><span>生成り</span></span></h1>
+<div class="stars" aria-label="5点満点中4.8点">★★★★★ <span style="color:var(--muted);letter-spacing:0">4.8（レビュー126件）</span></div>
+<p class="price">6,490円 <small>税込</small></p>
+<p class="ship">送料無料　｜　2営業日以内に発送</p>
+<p>11号帆布を使った、毎日持ち歩けるトートバッグです。底板付きで荷物が安定し、内ポケットに財布や鍵を分けられます。</p>
+
+<p class="label">色：<span id="colorName">生成り</span></p>
+<div class="colors">
+<button style="background:#efe6d2" data-name="生成り" aria-pressed="true" aria-label="生成り"></button>
+<button style="background:#77806d" data-name="カーキ" aria-pressed="false" aria-label="カーキ"></button>
+<button style="background:#3c4652" data-name="ネイビー" aria-pressed="false" aria-label="ネイビー"></button>
+</div>
+
+<p class="label">数量</p>
+<div class="qty"><button id="minus" aria-label="数量を減らす">−</button><output id="qty">1</output><button id="plus" aria-label="数量を増やす">＋</button></div>
+
+<button class="buy" id="buy">カートに入れる</button>
+<p class="note" id="buyNote">30日以内の返品に対応しています。</p>
+</div>
+</div>
+
+<section class="tabs">
+<div class="tablist" role="tablist">
+<button aria-selected="true" data-panel="p1">商品詳細</button>
+<button aria-selected="false" data-panel="p2">サイズ・素材</button>
+<button aria-selected="false" data-panel="p3">配送・返品</button>
+</div>
+<div class="panel active" id="p1"><p>厚手の帆布は使うほど手になじみます。持ち手の付け根は補強縫いをし、重い荷物でも型崩れしにくい作りです。</p></div>
+<div class="panel" id="p2"><table>
+<tr><th>サイズ</th><td>幅38cm × 高さ32cm × マチ13cm</td></tr>
+<tr><th>素材</th><td>綿100％（11号帆布）</td></tr>
+<tr><th>重さ</th><td>約420g</td></tr>
+</table></div>
+<div class="panel" id="p3"><p>ご注文から2営業日以内に発送します。未使用品は到着後30日以内、返送料お客様負担で返品できます。</p></div>
+</section>
+</main>
+<footer><div class="wrap">KURASHI STORE（架空の店舗です）<br>このページは自主制作サンプルです。生成画像・写真は使わず、CSS図形とJavaScriptの切り替えで構成しています。</div></footer>
+<script>
+const slides=[...document.querySelectorAll('.slide')],thumbs=[...document.querySelectorAll('.thumbs button')];
+thumbs.forEach((b,i)=>b.addEventListener('click',()=>{slides.forEach((s,j)=>s.classList.toggle('active',i===j));thumbs.forEach((t,j)=>t.setAttribute('aria-selected',i===j));}));
+document.querySelectorAll('.colors button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.colors button').forEach(x=>x.setAttribute('aria-pressed','false'));
+ b.setAttribute('aria-pressed','true');document.getElementById('colorName').textContent=b.dataset.name;
+}));
+let q=1;const out=document.getElementById('qty');
+document.getElementById('plus').onclick=()=>{q=Math.min(9,q+1);out.textContent=q};
+document.getElementById('minus').onclick=()=>{q=Math.max(1,q-1);out.textContent=q};
+document.getElementById('buy').onclick=()=>{document.getElementById('buyNote').textContent='サンプルページのため、実際の注文はできません。';};
+document.querySelectorAll('.tablist button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.tablist button').forEach(x=>x.setAttribute('aria-selected','false'));
+ b.setAttribute('aria-selected','true');
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.panel));
+}));
+</script>
+<script>
+/* award-motion v1: scroll-linked progress, line reveal, colour flip */
+(function(){
+ var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.body.classList.add('award-on');
+ var els=[].slice.call(document.querySelectorAll('[data-award-scroll]'));
+ if(!reduced && els.length){
+  var ticking=false;
+  var update=function(){
+   ticking=false;
+   els.forEach(function(el){
+    var r=el.getBoundingClientRect(), vh=innerHeight||1;
+    var p=(vh-r.top)/(vh+r.height);
+    p=Math.max(0,Math.min(1,p));
+    el.style.setProperty('--p',p.toFixed(3));
+   });
+  };
+  var onScroll=function(){if(!ticking){ticking=true;requestAnimationFrame(update)}};
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  update();
+ }
+ var flips=document.querySelectorAll('[data-award-flip]');
+ if(flips.length){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+   e.target.classList.toggle('flip-on',e.isIntersecting);
+  })},{threshold:.35});
+  flips.forEach(function(el){io.observe(el)});
+ }
+})();
+</script>
+
+<script>
+document.querySelectorAll('.colors button').forEach(function(b){
+ b.addEventListener('click',function(){document.body.dataset.color=b.dataset.name});
+});
+</script>
+</body></html>

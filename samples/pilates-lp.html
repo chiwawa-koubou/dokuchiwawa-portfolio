@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サンプルLP｜ピラティススタジオ体験レッスン</title>
+<meta name="description" content="コーディング実績用の架空サンプルLPです。生成画像は使わず、文字とCSSだけで構成しています。">
+<style>
+  :root{
+    --ink:#26312c; --muted:#68736d; --bg:#f7f5ef; --paper:#fffdf8;
+    --green:#315c4d; --green2:#dce8df; --sand:#e8ddc9; --line:#d8d2c4;
+    --accent:#b65c38;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+  a{color:inherit}
+  .wrap{width:min(1040px,calc(100% - 40px));margin:0 auto}
+  header{position:sticky;top:0;z-index:10;background:rgba(255,253,248,.96);border-bottom:1px solid var(--line)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
+  .logo{font-weight:700;letter-spacing:.08em}
+  .logo small{display:block;font-size:11px;color:var(--muted);letter-spacing:.18em}
+  nav{display:flex;gap:22px;font-size:14px}
+  nav a{text-decoration:none}
+  .btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:999px}
+  .btn:hover{background:#24483c}
+  .hero{padding:72px 0 64px;background:linear-gradient(90deg,var(--paper) 0 58%,var(--green2) 58% 100%)}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+  .eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.14em;margin:0 0 14px}
+  h1{font-size:clamp(34px,5vw,56px);line-height:1.28;margin:0 0 22px;letter-spacing:.02em}
+  .lead{font-size:17px;color:#46524b;margin:0 0 30px}
+  .hero-points{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px;padding:0;list-style:none}
+  .hero-points li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+  .visual{min-height:420px;border-radius:28px;background:var(--sand);position:relative;overflow:hidden}
+  .visual:before,.visual:after{content:"";position:absolute;border-radius:50%}
+  .visual:before{width:330px;height:330px;background:#f4ead7;right:-90px;top:-90px}
+  .visual:after{width:220px;height:220px;background:#b9cec0;left:-70px;bottom:-80px}
+  .schedule{position:absolute;inset:54px 42px auto;background:rgba(255,253,248,.96);border:1px solid var(--line);border-radius:20px;padding:26px;z-index:1}
+  .schedule h2{font-size:20px;margin:0 0 16px}
+  .schedule dl{margin:0;display:grid;gap:12px}
+  .schedule div{display:flex;justify-content:space-between;gap:20px;border-bottom:1px dashed var(--line);padding-bottom:10px}
+  .schedule dt{color:var(--muted)} .schedule dd{margin:0;font-weight:700;text-align:right}
+  section{padding:72px 0}
+  .section-head{max-width:680px;margin-bottom:36px}
+  .section-head h2{font-size:32px;line-height:1.4;margin:0 0 12px}
+  .section-head p{color:var(--muted);margin:0}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:28px}
+  .num{width:42px;height:42px;border-radius:50%;background:var(--green2);color:var(--green);display:grid;place-items:center;font-weight:700;margin-bottom:18px}
+  .card h3{margin:0 0 10px;font-size:19px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .flow{background:var(--paper);border-block:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0;padding:0;list-style:none}
+  .steps li{padding:0 22px;border-left:1px solid var(--line)}
+  .steps li:first-child{border-left:0;padding-left:0}
+  .steps b{display:block;color:var(--accent);margin-bottom:8px}
+  .steps h3{margin:0 0 8px;font-size:17px}
+  .steps p{margin:0;color:var(--muted);font-size:14px}
+  .price{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+  .price-box{background:var(--green);color:#fff;border-radius:24px;padding:36px}
+  .price-box small{letter-spacing:.14em}
+  .price-box strong{display:block;font-size:52px;line-height:1.2;margin:10px 0}
+  .price-box p{margin:0;color:#dbe7df}
+  .note{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:32px}
+  .note h3{margin-top:0}
+  .note ul{margin:0;padding-left:1.2em;color:var(--muted)}
+  details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:700}
+  details p{color:var(--muted);margin:12px 0 0}
+  .cta{background:var(--sand);text-align:center}
+  .cta h2{font-size:34px;margin:0 0 14px}
+  .cta p{color:#5d584c;margin:0 auto 28px;max-width:620px}
+  footer{padding:34px 0 96px;color:var(--muted);font-size:13px}
+  .sample-note{border-top:1px solid var(--line);padding-top:20px}
+  .sticky-cta{display:none}
+  @media(max-width:760px){
+    .wrap{width:calc(100% - 32px)}
+    nav{display:none}
+    .header-in{padding:12px 0}
+    .header-in .btn{padding:9px 16px;font-size:14px}
+    .hero{padding:44px 0;background:var(--paper)}
+    .hero-grid{grid-template-columns:1fr;gap:34px}
+    h1{font-size:34px}
+    .visual{min-height:360px}
+    .schedule{inset:30px 22px auto;padding:22px}
+    section{padding:52px 0}
+    .cards,.price{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr;gap:26px}
+    .steps li{border-left:0;padding:0}
+    .price-box strong{font-size:44px}
+    .sticky-cta{display:block;position:fixed;left:16px;right:16px;bottom:16px;z-index:20;text-align:center;box-shadow:0 10px 28px rgba(38,49,44,.22)}
+  }
+
+/* animation pack */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal.show{opacity:1;transform:none}
+a.btn,.btn{transition:transform .2s,background .25s}
+a.btn:hover,.btn:hover{transform:translateY(-2px)}
+nav a{position:relative}
+nav a:after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav a:hover:after{transform:scaleX(1)}
+.card,.item,.dish,.stat{transition:transform .25s}
+.card:hover,.item:hover,.stat:hover{transform:translateY(-5px)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* --- portfolio polish --- */
+.pf-bar{background:#2c3336;color:#e8eeee;font-size:12px;text-align:center;padding:7px 16px;letter-spacing:.04em}
+.pf-bar a{color:#fff;font-weight:700;text-underline-offset:3px}
+header a{white-space:nowrap}
+h1,h2,h3{text-wrap:balance}
+div,article,section,li{min-width:0}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #7fb8ae;outline-offset:2px}
+
+@media(max-width:760px){body{padding-bottom:84px}.schedule{inset:24px 18px auto}}
+
+/* motion polish: unified easing / tap feedback */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+.reveal,.rv{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+a,button,summary{-webkit-tap-highlight-color:transparent}
+button:active,.btn:active{transform:scale(.98)}
+.card,.item,.dish,.stat,.lesson,.plan,.fix,.lift{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
+.acc .body{transition:grid-template-rows .4s var(--ease)}
+.track{transition:transform .55s var(--ease)}
+.replay{min-height:42px;padding:10px 22px;border:2px solid var(--teal,#176b63);color:var(--teal,#176b63);transition:background .25s var(--ease),color .25s var(--ease),transform .2s var(--ease)}
+.replay:hover{background:var(--teal,#176b63);color:#fff;transform:translateY(-1px)}
+.replay:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.bars i{height:var(--h,auto)}}
+
+/* award-motion v1 */
+.lm{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.lm>span{display:block;transform:translateY(112%);transition:transform 1s cubic-bezier(.22,1,.36,1)}
+.lm:nth-of-type(2)>span{transition-delay:.12s}
+body.award-on .lm>span{transform:none}
+@media(prefers-reduced-motion:reduce){.lm>span{transform:none;transition:none}}
+
+.visual:before{transform:translate(calc(var(--p,0)*-46px),calc(var(--p,0)*34px))}
+.visual:after{transform:translate(calc(var(--p,0)*38px),calc(var(--p,0)*-26px))}
+.schedule{transform:translateY(calc(var(--p,0)*-22px))}
+.flow{transition:background .8s ease,color .8s ease}
+.flow.flip-on{background:var(--green);color:#f2f5ef}
+.flow.flip-on .steps li{border-color:rgba(255,253,248,.28);color:#f2f5ef}
+.flow.flip-on .steps p{color:#d9e4da}
+.flow.flip-on .steps b{color:#e8ddc9}
+@media(prefers-reduced-motion:reduce){.visual:before,.visual:after,.schedule{transform:none}.flow{transition:none}}
+
+</style>
+</head>
+<body>
+<div class="pf-bar">自主制作サンプル（架空）｜<a href="../index.html">ポートフォリオへ戻る</a></div>
+
+<header>
+  <div class="wrap header-in">
+    <div class="logo">STUDIO AO<small>PILATES &amp; CONDITIONING</small></div>
+    <nav aria-label="ページ内メニュー">
+      <a href="#about">スタジオについて</a>
+      <a href="#flow">体験の流れ</a>
+      <a href="#price">料金</a>
+      <a href="#faq">よくある質問</a>
+    </nav>
+    <a class="btn" href="#reserve">体験を予約</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero" data-award-scroll>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">初めての方へ</p>
+        <h1><span class="lm"><span>姿勢を整える、</span></span><span class="lm"><span><span style="white-space:nowrap">60分の</span><span style="white-space:nowrap">体験レッスン。</span></span></span></h1>
+        <p class="lead">運動が久しぶりの方でも大丈夫です。体の状態を聞きながら、無理のない動きから始めます。まずは一度、スタジオの雰囲気を見に来てください。</p>
+        <ul class="hero-points">
+          <li>少人数制</li>
+          <li>手ぶらでOK</li>
+          <li>駅から徒歩5分</li>
+        </ul>
+        <a class="btn" href="#reserve">体験レッスンを予約する</a>
+      </div>
+      <div class="visual" aria-label="体験レッスンの案内">
+        <div class="schedule">
+          <h2>体験レッスン</h2>
+          <dl>
+            <div><dt>時間</dt><dd>60分</dd></div>
+            <div><dt>定員</dt><dd>最大4名</dd></div>
+            <div><dt>持ち物</dt><dd>動きやすい服・水</dd></div>
+            <div><dt>料金</dt><dd>2,200円</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">ABOUT</p>
+        <h2>きつい運動より、<br>続けやすい動きを。</h2>
+        <p>一人ひとりの体の癖や、その日の調子に合わせて内容を調整します。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="num">01</div>
+          <h3>少人数で見てもらえる</h3>
+          <p>最大4名までのクラスです。姿勢や動きを確認しながら進めるので、初めてでも置いていかれません。</p>
+        </article>
+        <article class="card">
+          <div class="num">02</div>
+          <h3>道具を使って補助</h3>
+          <p>マシンや小道具を使い、体への負担を調整します。筋力に自信がない方も始めやすい内容です。</p>
+        </article>
+        <article class="card">
+          <div class="num">03</div>
+          <h3>通いやすい時間帯</h3>
+          <p>平日は夜20時まで、土日は午前中にもクラスがあります。仕事や家事の合間に通えます。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="flow" id="flow" data-award-flip>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">FLOW</p>
+        <h2>体験当日の流れ</h2>
+      </div>
+      <ol class="steps">
+        <li><b>STEP 1</b><h3>受付・着替え</h3><p>開始10分前にお越しください。更衣スペースをご案内します。</p></li>
+        <li><b>STEP 2</b><h3>体の状態を確認</h3><p>気になる部位や運動歴を聞き、その日の内容を決めます。</p></li>
+        <li><b>STEP 3</b><h3>体験レッスン</h3><p>呼吸と姿勢を確認しながら、基本の動きを60分行います。</p></li>
+        <li><b>STEP 4</b><h3>料金のご案内</h3><p>通い方や料金を説明します。その場で入会を決める必要はありません。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="price">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">PRICE</p>
+        <h2>料金</h2>
+      </div>
+      <div class="price">
+        <div class="price-box">
+          <small>体験レッスン 60分</small>
+          <strong>2,200円</strong>
+          <p>税込。レッスン当日に、現金またはクレジットカードでお支払いください。</p>
+        </div>
+        <div class="note">
+          <h3>ご予約の前に</h3>
+          <ul>
+            <li>前日の18時まで、無料で日時変更できます。</li>
+            <li>妊娠中の方は、事前にご相談ください。</li>
+            <li>痛みがある場合は、無理に動かずお知らせください。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2>よくある質問</h2>
+      </div>
+      <details>
+        <summary>運動が苦手でも参加できますか？</summary>
+        <p>はい。強度を調整しながら進めます。途中で休憩することもできます。</p>
+      </details>
+      <details>
+        <summary>何を持っていけばいいですか？</summary>
+        <p>動きやすい服装と水をご用意ください。タオルとマットはスタジオで貸し出します。</p>
+      </details>
+      <details>
+        <summary>体験後に勧誘はありますか？</summary>
+        <p>料金や通い方はご案内しますが、その場で入会を迫ることはありません。</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="cta" id="reserve">
+    <div class="wrap">
+      <h2>まずは一度、体を動かしてみませんか。</h2>
+      <p>希望日時を送っていただければ、空き状況を確認して返信します。</p>
+      <a class="btn" href="mailto:example@example.com?subject=体験レッスンの予約">メールで予約する</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>STUDIO AO（架空の店舗です）</p>
+    <p class="sample-note">このページはコーディング実績用のサンプルです。生成画像は使わず、文字とCSSだけで構成しています。</p>
+  </div>
+</footer>
+<a class="btn sticky-cta" href="#reserve">体験レッスンを予約する</a>
+
+<script>
+(function(){
+ var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var targets=document.querySelectorAll('section,.card,.item,.stat,.dish,.set,.price-box,.note,details');
+ targets.forEach(function(el){el.classList.add('reveal')});
+ if(reduced){targets.forEach(function(el){el.classList.add('show')});return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+ targets.forEach(function(el){io.observe(el)});
+})();
+</script>
+
+<script>
+/* award-motion v1: scroll-linked progress, line reveal, colour flip */
+(function(){
+ var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.body.classList.add('award-on');
+ var els=[].slice.call(document.querySelectorAll('[data-award-scroll]'));
+ if(!reduced && els.length){
+  var ticking=false;
+  var update=function(){
+   ticking=false;
+   els.forEach(function(el){
+    var r=el.getBoundingClientRect(), vh=innerHeight||1;
+    var p=(vh-r.top)/(vh+r.height);
+    p=Math.max(0,Math.min(1,p));
+    el.style.setProperty('--p',p.toFixed(3));
+   });
+  };
+  var onScroll=function(){if(!ticking){ticking=true;requestAnimationFrame(update)}};
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  update();
+ }
+ var flips=document.querySelectorAll('[data-award-flip]');
+ if(flips.length){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+   e.target.classList.toggle('flip-on',e.isIntersecting);
+  })},{threshold:.35});
+  flips.forEach(function(el){io.observe(el)});
+ }
+})();
+</script>
+</body>
+</html>

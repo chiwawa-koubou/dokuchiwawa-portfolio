@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>サンプル｜食堂 つきの（架空）</title>
+<style>
+:root{--ink:#33291f;--muted:#7a6c5d;--bg:#faf6ee;--paper:#fffdf7;--red:#a83a2a;--line:#e3d7c3}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;color:var(--ink);background:var(--bg);line-height:1.85}
+.wrap{width:min(980px,calc(100% - 40px));margin:auto}
+header{border-bottom:1px solid var(--line)}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-size:24px;letter-spacing:.2em}.logo small{display:block;font-size:11px;letter-spacing:.3em;color:var(--muted)}
+nav{display:flex;gap:24px;font-size:14px}nav a{color:inherit;text-decoration:none}
+.hero{padding:76px 0 64px;text-align:center}
+.hero .kicker{color:var(--red);letter-spacing:.3em;font-size:13px;margin:0 0 18px}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.45;margin:0 0 20px;font-weight:600}
+.hero p{color:var(--muted);max-width:600px;margin:0 auto}
+.rule{width:56px;height:2px;background:var(--red);margin:34px auto 0}
+section{padding:60px 0}
+h2{font-size:26px;letter-spacing:.12em;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 34px;font-size:15px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.dish{display:flex;justify-content:space-between;gap:20px;border-bottom:1px dotted var(--line);padding:16px 0}
+.dish h3{margin:0;font-size:17px;font-weight:600}
+.dish p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.price{white-space:nowrap;font-weight:700}
+.set{background:var(--paper);border:1px solid var(--line);padding:34px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.set h3{margin:0 0 8px}.set p{margin:0;color:var(--muted);font-size:15px}
+.set .price{font-size:28px;color:var(--red)}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+dl{margin:0}dl div{display:flex;gap:20px;border-bottom:1px solid var(--line);padding:12px 0}
+dt{width:88px;color:var(--muted);flex:none}dd{margin:0}
+.map{min-height:220px;background:repeating-linear-gradient(0deg,#efe6d4 0 39px,#e7dbc4 39px 40px),repeating-linear-gradient(90deg,#efe6d4 0 39px,#e7dbc4 39px 40px);display:grid;place-items:center;color:var(--muted);font-size:14px;border:1px solid var(--line)}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;padding:13px 30px;font-weight:700}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+@media(max-width:760px){.wrap{width:calc(100% - 32px)}nav{display:none}.hero{padding:52px 0 44px}.menu,.info{grid-template-columns:1fr}.set{grid-template-columns:1fr}section{padding:46px 0}}
+
+/* animation pack */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal.show{opacity:1;transform:none}
+a.btn,.btn{transition:transform .2s,background .25s}
+a.btn:hover,.btn:hover{transform:translateY(-2px)}
+nav a{position:relative}
+nav a:after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav a:hover:after{transform:scaleX(1)}
+.card,.item,.dish,.stat{transition:transform .25s}
+.card:hover,.item:hover,.stat:hover{transform:translateY(-5px)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* --- portfolio polish --- */
+.pf-bar{background:#2c3336;color:#e8eeee;font-size:12px;text-align:center;padding:7px 16px;letter-spacing:.04em}
+.pf-bar a{color:#fff;font-weight:700;text-underline-offset:3px}
+header a{white-space:nowrap}
+h1,h2,h3{text-wrap:balance}
+div,article,section,li{min-width:0}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #7fb8ae;outline-offset:2px}
+
+.menu li,.menu div{min-width:0}
+@media(max-width:760px){.set{padding:26px 22px}}
+
+/* motion polish: unified easing / tap feedback */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+.reveal,.rv{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+a,button,summary{-webkit-tap-highlight-color:transparent}
+button:active,.btn:active{transform:scale(.98)}
+.card,.item,.dish,.stat,.lesson,.plan,.fix,.lift{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
+.acc .body{transition:grid-template-rows .4s var(--ease)}
+.track{transition:transform .55s var(--ease)}
+.replay{min-height:42px;padding:10px 22px;border:2px solid var(--teal,#176b63);color:var(--teal,#176b63);transition:background .25s var(--ease),color .25s var(--ease),transform .2s var(--ease)}
+.replay:hover{background:var(--teal,#176b63);color:#fff;transform:translateY(-1px)}
+.replay:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.bars i{height:var(--h,auto)}}
+
+/* award-motion v1 */
+.lm{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.lm>span{display:block;transform:translateY(112%);transition:transform 1s cubic-bezier(.22,1,.36,1)}
+.lm:nth-of-type(2)>span{transition-delay:.12s}
+body.award-on .lm>span{transform:none}
+@media(prefers-reduced-motion:reduce){.lm>span{transform:none;transition:none}}
+
+.hero{position:sticky;top:0;z-index:0;padding:96px 0 88px}
+.hero .wrap{transform:translateY(calc(var(--p,0)*64px)) scale(calc(1 - var(--p,0)*.05));opacity:calc(1 - var(--p,0)*.5);will-change:transform,opacity}
+.hero h1{font-size:clamp(38px,7vw,72px);line-height:1.32}
+main section{position:relative;z-index:1;background:var(--bg)}
+#menu{background:var(--paper);border-radius:30px 30px 0 0;box-shadow:0 -18px 44px rgba(51,41,31,.10)}
+@media(max-width:760px){.hero{padding:64px 0 60px}}
+@media(prefers-reduced-motion:reduce){.hero{position:static}.hero .wrap{transform:none;opacity:1}}
+
+</style></head><body>
+<div class="pf-bar">自主制作サンプル（架空）｜<a href="../index.html">ポートフォリオへ戻る</a></div>
+
+<header><div class="wrap hd"><div class="logo">食堂 つきの<small>SHOKUDO TSUKINO</small></div>
+<nav><a href="#menu">お品書き</a><a href="#info">店舗情報</a><a href="#reserve">ご予約</a></nav></div></header>
+<main>
+<div class="hero" data-award-scroll><div class="wrap">
+<p class="kicker">昼は定食、夜は小料理</p>
+<h1><span class="lm"><span>旬の魚と、</span></span><span class="lm"><span>炊きたてのごはん。</span></span></h1>
+<p>市場で仕入れた魚を、その日の一番おいしい形で。昼は定食、夜はお酒に合う小皿料理をご用意しています。</p>
+<div class="rule"></div>
+</div></div>
+
+<section id="menu"><div class="wrap">
+<h2>お品書き</h2><p class="sub">価格は税込です。仕入れにより内容が変わります。</p>
+<div class="menu">
+<div class="dish"><div><h3>本日の焼き魚定食</h3><p>小鉢2品、味噌汁、ごはん付き</p></div><div class="price">1,280円</div></div>
+<div class="dish"><div><h3>鶏の唐揚げ定食</h3><p>自家製ポン酢と大根おろし</p></div><div class="price">1,150円</div></div>
+<div class="dish"><div><h3>刺身盛り合わせ</h3><p>その日の魚を5種</p></div><div class="price">1,680円</div></div>
+<div class="dish"><div><h3>出汁巻き玉子</h3><p>注文を受けてから焼きます</p></div><div class="price">680円</div></div>
+<div class="dish"><div><h3>季節野菜の天ぷら</h3><p>塩と天つゆで</p></div><div class="price">880円</div></div>
+<div class="dish"><div><h3>〆の鯛茶漬け</h3><p>自家製ごまだれ</p></div><div class="price">980円</div></div>
+</div>
+<div class="set" style="margin-top:36px"><div><h3>夜のコース（要予約）</h3><p>小皿5品と〆のごはん。2名様から、前日までにご予約ください。</p></div><div class="price">4,500円〜</div></div>
+</div></section>
+
+<section id="info"><div class="wrap">
+<h2>店舗情報</h2><p class="sub">架空駅東口から徒歩6分です。</p>
+<div class="info">
+<dl>
+<div><dt>営業時間</dt><dd>昼 11:30–14:30<br>夜 17:30–22:00</dd></div>
+<div><dt>定休日</dt><dd>水曜日</dd></div>
+<div><dt>席数</dt><dd>カウンター8席、テーブル12席</dd></div>
+<div><dt>支払い</dt><dd>現金、クレジットカード、QR決済</dd></div>
+</dl>
+<div class="map">地図（サンプルでは図形で表現）</div>
+</div>
+<p id="reserve" style="margin-top:36px"><a class="btn" href="mailto:example@example.com?subject=予約">メールで予約する</a></p>
+</div></section>
+</main>
+<footer><div class="wrap">食堂 つきの（架空の店舗です）<br>このページは自主制作サンプルです。生成画像・写真は使わず、文字とCSSだけで構成しています。</div></footer>
+
+<script>
+(function(){
+ var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var targets=document.querySelectorAll('section,.card,.item,.stat,.dish,.set,.price-box,.note,details');
+ targets.forEach(function(el){el.classList.add('reveal')});
+ if(reduced){targets.forEach(function(el){el.classList.add('show')});return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+ targets.forEach(function(el){io.observe(el)});
+})();
+</script>
+
+<script>
+/* award-motion v1: scroll-linked progress, line reveal, colour flip */
+(function(){
+ var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.body.classList.add('award-on');
+ var els=[].slice.call(document.querySelectorAll('[data-award-scroll]'));
+ if(!reduced && els.length){
+  var ticking=false;
+  var update=function(){
+   ticking=false;
+   els.forEach(function(el){
+    var r=el.getBoundingClientRect(), vh=innerHeight||1;
+    var p=(vh-r.top)/(vh+r.height);
+    p=Math.max(0,Math.min(1,p));
+    el.style.setProperty('--p',p.toFixed(3));
+   });
+  };
+  var onScroll=function(){if(!ticking){ticking=true;requestAnimationFrame(update)}};
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  update();
+ }
+ var flips=document.querySelectorAll('[data-award-flip]');
+ if(flips.length){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+   e.target.classList.toggle('flip-on',e.isIntersecting);
+  })},{threshold:.35});
+  flips.forEach(function(el){io.observe(el)});
+ }
+})();
+</script>
+</body></html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>サンプル｜あおば歯科クリニック（架空）</title>
+<style>
+:root{--ink:#24333a;--muted:#64747c;--blue:#2f6f8f;--pale:#e9f2f5;--line:#d5e0e5;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:var(--ink);line-height:1.75;background:#fbfdfe}
+.wrap{width:min(1020px,calc(100% - 40px));margin:auto}
+header{border-bottom:1px solid var(--line);background:var(--paper)}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:16px}
+.logo{font-weight:700;font-size:20px}.logo small{display:block;font-size:11px;color:var(--muted);letter-spacing:.16em}
+.tel{font-weight:700;color:var(--blue);white-space:nowrap}
+.hero{background:var(--pale);padding:64px 0}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.35;margin:0 0 18px}
+.lead{color:#42545e;margin:0 0 28px}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;padding:13px 26px;border-radius:8px}
+.hours{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px}
+.hours h2{margin:0 0 14px;font-size:18px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:9px 4px;text-align:center}
+th:first-child,td:first-child{text-align:left}
+section{padding:64px 0}
+h2.sec{font-size:28px;margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 32px}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.item{border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--paper)}
+.item svg{width:34px;height:34px;stroke:var(--blue);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.item h3{margin:14px 0 8px}.item p{margin:0;color:var(--muted);font-size:14px}
+.flow{background:var(--pale)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:0;padding:0;list-style:none}
+.steps li{background:var(--paper);border-radius:14px;padding:22px}
+.steps b{color:var(--blue);display:block;margin-bottom:6px}
+.steps p{margin:0;color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+@media(max-width:760px){.wrap{width:calc(100% - 32px)}.hero{padding:44px 0}.hero-grid,.menu,.steps{grid-template-columns:1fr}section{padding:48px 0}.tel{font-size:14px}}
+
+/* animation pack */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal.show{opacity:1;transform:none}
+a.btn,.btn{transition:transform .2s,background .25s}
+a.btn:hover,.btn:hover{transform:translateY(-2px)}
+nav a{position:relative}
+nav a:after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav a:hover:after{transform:scaleX(1)}
+.card,.item,.dish,.stat{transition:transform .25s}
+.card:hover,.item:hover,.stat:hover{transform:translateY(-5px)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* --- portfolio polish --- */
+.pf-bar{background:#2c3336;color:#e8eeee;font-size:12px;text-align:center;padding:7px 16px;letter-spacing:.04em}
+.pf-bar a{color:#fff;font-weight:700;text-underline-offset:3px}
+header a{white-space:nowrap}
+h1,h2,h3{text-wrap:balance}
+div,article,section,li{min-width:0}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #7fb8ae;outline-offset:2px}
+
+.item svg{display:block}
+@media(max-width:760px){.tel{font-size:13px}}
+
+/* motion polish: unified easing / tap feedback */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+.reveal,.rv{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+a,button,summary{-webkit-tap-highlight-color:transparent}
+button:active,.btn:active{transform:scale(.98)}
+.card,.item,.dish,.stat,.lesson,.plan,.fix,.lift{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
+.acc .body{transition:grid-template-rows .4s var(--ease)}
+.track{transition:transform .55s var(--ease)}
+.replay{min-height:42px;padding:10px 22px;border:2px solid var(--teal,#176b63);color:var(--teal,#176b63);transition:background .25s var(--ease),color .25s var(--ease),transform .2s var(--ease)}
+.replay:hover{background:var(--teal,#176b63);color:#fff;transform:translateY(-1px)}
+.replay:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.bars i{height:var(--h,auto)}}
+</style></head><body>
+<div class="pf-bar">自主制作サンプル（架空）｜<a href="../index.html">ポートフォリオへ戻る</a></div>
+
+<header><div class="wrap hd"><div class="logo">あおば歯科クリニック<small>AOBA DENTAL CLINIC</small></div><div class="tel">予約 000-0000-0000</div></div></header>
+<main>
+<div class="hero"><div class="wrap hero-grid">
+<div><h1>痛くなる前に、<br>定期検診を。</h1>
+<p class="lead">虫歯も歯周病も、早いうちなら負担は小さく済みます。当院では治療の前に、今の状態と選択肢を分かりやすく説明します。</p>
+<a class="btn" href="#reserve">Web予約へ進む</a></div>
+<div class="hours"><h2>診療時間</h2>
+<table><tr><th></th><th>月〜金</th><th>土</th><th>日・祝</th></tr>
+<tr><td>9:30–13:00</td><td>○</td><td>○</td><td>休診</td></tr>
+<tr><td>14:30–19:00</td><td>○</td><td>△</td><td>休診</td></tr></table>
+<p style="color:var(--muted);font-size:13px;margin:12px 0 0">△ 土曜午後は17:00まで。最終受付は30分前です。</p></div>
+</div></div>
+
+<section><div class="wrap">
+<h2 class="sec">診療内容</h2><p class="sub">保険診療を中心に、予防から治療まで対応します。</p>
+<div class="menu">
+<article class="item"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg><h3>定期検診・クリーニング</h3><p>歯石除去と磨き上げ、虫歯・歯周病のチェックをまとめて行います。3か月ごとの受診が目安です。</p></article>
+<article class="item"><svg viewBox="0 0 24 24"><path d="M5 19c4-1 12-9 14-14-5 2-13 10-14 14Z"/><path d="M5 19c-1 1-1 2 0 2"/></svg><h3>虫歯治療</h3><p>できるだけ削る量を抑え、麻酔の前に表面麻酔を使うなど、痛みに配慮して進めます。</p></article>
+<article class="item"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c1-4 4-6 6-6s5 2 6 6M16 5a3 3 0 0 1 0 6M18 14c2 1 3 3 3 6"/></svg><h3>小児歯科</h3><p>無理に治療を進めず、器具に慣れるところから始めます。フッ素塗布にも対応しています。</p></article>
+</div></div></section>
+
+<section class="flow"><div class="wrap">
+<h2 class="sec">初診の流れ</h2><p class="sub">初回は検査と説明が中心で、約45分です。</p>
+<ol class="steps">
+<li><b>1. 予約</b><p>Webまたは電話で希望日時をお知らせください。</p></li>
+<li><b>2. 問診・検査</b><p>気になる症状を聞き、レントゲンや口腔内写真で状態を確認します。</p></li>
+<li><b>3. 説明</b><p>治療の選択肢、回数、費用の目安を説明します。</p></li>
+<li><b>4. 治療開始</b><p>納得いただいてから治療を始めます。急な痛みは当日対応します。</p></li>
+</ol></div></section>
+
+<section id="reserve"><div class="wrap">
+<h2 class="sec">アクセス・予約</h2>
+<p class="sub">架空駅から徒歩4分。駐車場3台分があります。</p>
+<a class="btn" href="mailto:example@example.com?subject=初診予約">メールで予約する</a>
+</div></section>
+</main>
+<footer><div class="wrap">あおば歯科クリニック（架空のクリニックです）<br>このページは自主制作サンプルです。生成画像・写真は使わず、文字とCSS、インラインSVGだけで構成しています。</div></footer>
+
+<script>
+(function(){
+ var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var targets=document.querySelectorAll('section,.card,.item,.stat,.dish,.set,.price-box,.note,details');
+ targets.forEach(function(el){el.classList.add('reveal')});
+ if(reduced){targets.forEach(function(el){el.classList.add('show')});return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+ targets.forEach(function(el){io.observe(el)});
+})();
+</script>
+</body></html>

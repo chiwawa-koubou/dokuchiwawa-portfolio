@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>サンプル｜サイト修正ビフォーアフター</title>
+<style>
+:root{--ink:#2e3438;--muted:#6d7a81;--line:#dde4e7;--teal:#176b63;--pale:#edf4f2}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:var(--ink);line-height:1.75;background:#fcfdfd}
+.wrap{width:min(980px,calc(100% - 40px));margin:auto}
+header{border-bottom:1px solid var(--line);padding:16px 0}
+.logo{font-weight:700}
+.hero{padding:54px 0 30px}
+h1{font-size:clamp(28px,4.6vw,42px);line-height:1.4;margin:0 0 14px}
+.lead{color:var(--muted);max-width:680px}
+.compare{position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;--pos:50%}
+.layer{padding:42px;min-height:430px}
+.before{background:#f1f1ee;color:#555}
+.before h2{font-size:24px;margin:0 0 10px}
+.before p{font-size:14px;max-width:520px}
+.before .old-btn{display:inline-block;background:#999;color:#fff;padding:8px 18px;font-size:14px}
+.before ul{font-size:14px;padding-left:1.2em}
+.after{position:absolute;inset:0;background:var(--pale);clip-path:inset(0 0 0 var(--pos))}
+.after h2{font-size:34px;line-height:1.4;margin:0 0 14px}
+.after p{max-width:520px;color:#40514c}
+.after .new-btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:999px;transition:transform .2s}
+.after .new-btn:hover{transform:translateY(-2px)}
+.after .points{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0;padding:0;list-style:none}
+.after .points li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 15px;font-size:14px}
+.tag{position:absolute;top:16px;z-index:3;background:rgba(46,52,56,.85);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
+.tag-b{left:16px}.tag-a{right:16px;background:var(--teal)}
+.handle{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:var(--teal);transform:translateX(-50%);z-index:2;pointer-events:none}
+.handle:after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;letter-spacing:.1em}
+input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0}
+.hint{color:var(--muted);font-size:13px;text-align:center;margin:14px 0 0}
+section{padding:52px 0 64px}
+h2.sec{font-size:26px;margin:0 0 10px}.sub{color:var(--muted);margin:0 0 30px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal.show{opacity:1;transform:none}
+.fixes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fix{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;transition:transform .25s}
+.fix:hover{transform:translateY(-5px)}
+.fix b{color:var(--teal)}.fix h3{margin:8px 0}.fix p{margin:0;color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+@media(max-width:760px){.wrap{width:calc(100% - 32px)}.layer{padding:30px 24px;min-height:470px}.after h2{font-size:27px}.fixes{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* --- portfolio polish --- */
+.pf-bar{background:#2c3336;color:#e8eeee;font-size:12px;text-align:center;padding:7px 16px;letter-spacing:.04em}
+.pf-bar a{color:#fff;font-weight:700;text-underline-offset:3px}
+header a{white-space:nowrap}
+h1,h2,h3{text-wrap:balance}
+div,article,section,li{min-width:0}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #7fb8ae;outline-offset:2px}
+
+.fixes{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.fixes{grid-template-columns:1fr}.layer{padding:26px 22px}}
+
+/* motion polish: unified easing / tap feedback */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+.reveal,.rv{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+a,button,summary{-webkit-tap-highlight-color:transparent}
+button:active,.btn:active{transform:scale(.98)}
+.card,.item,.dish,.stat,.lesson,.plan,.fix,.lift{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
+.acc .body{transition:grid-template-rows .4s var(--ease)}
+.track{transition:transform .55s var(--ease)}
+.replay{min-height:42px;padding:10px 22px;border:2px solid var(--teal,#176b63);color:var(--teal,#176b63);transition:background .25s var(--ease),color .25s var(--ease),transform .2s var(--ease)}
+.replay:hover{background:var(--teal,#176b63);color:#fff;transform:translateY(-1px)}
+.replay:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.bars i{height:var(--h,auto)}}
+</style></head><body>
+<div class="pf-bar">自主制作サンプル（架空）｜<a href="../index.html">ポートフォリオへ戻る</a></div>
+
+<header><div class="wrap logo">サイト修正サンプル</div></header>
+<main class="wrap">
+<div class="hero">
+<h1>小さな修正で、<br>読みやすさは変わります。</h1>
+<p class="lead">文字の大きさ、余白、ボタンの置き場所。全部を作り直さなくても、伝わり方は大きく変わります。下のバーを左右に動かして比べてください。</p>
+</div>
+
+<div class="compare" id="compare">
+<div class="layer before">
+<h2>整体院のご案内</h2>
+<p>当院では肩こり腰痛などの施術を行っております。予約は電話にて承っております。営業時間は平日10時から20時、土曜10時から17時、日曜祝日は休みです。料金は60分6000円、90分8500円です。駐車場あります。初めての方もお気軽にどうぞ。駅から徒歩8分です。</p>
+<ul><li>肩こり・腰痛</li><li>姿勢の相談</li><li>スポーツ後のケア</li></ul>
+<span class="old-btn">電話する</span>
+</div>
+<div class="layer after">
+<h2>肩の重さ、<br>そのままにしていませんか。</h2>
+<p>初回は体の状態を聞きながら、60分かけて丁寧に施術します。駅から徒歩8分、駐車場もあります。</p>
+<ul class="points"><li>平日20時まで</li><li>60分 6,000円</li><li>駐車場あり</li></ul>
+<a class="new-btn" href="#fixes">予約方法を見る</a>
+</div>
+<span class="tag tag-b">修正前</span><span class="tag tag-a">修正後</span>
+<div class="handle" aria-hidden="true"></div>
+<input type="range" id="range" min="0" max="100" value="50" aria-label="修正前と修正後の比較位置">
+</div>
+<p class="hint">バーを左右にドラッグできます。キーボードの矢印キーでも動かせます。</p>
+
+<section id="fixes">
+<h2 class="sec reveal">この修正でやったこと</h2>
+<p class="sub reveal">どれも、既存ページへの小さな修正として対応できる内容です。</p>
+<div class="fixes">
+<article class="fix reveal"><b>01</b><h3>見出しを大きく</h3><p>最初に目に入る言葉を決め、文字サイズと改行を整えました。</p></article>
+<article class="fix reveal"><b>02</b><h3>情報を整理</h3><p>料金、営業時間、駐車場を本文から出し、一目で分かる形にしました。</p></article>
+<article class="fix reveal"><b>03</b><h3>ボタンを目立たせる</h3><p>予約への導線を大きくし、スマホでも押しやすい大きさにしました。</p></article>
+</div>
+</section>
+</main>
+<footer><div class="wrap">このページは自主制作サンプルです。実在の店舗ではありません。生成画像・写真は使っていません。</div></footer>
+<script>
+const compare=document.getElementById('compare'),range=document.getElementById('range');
+range.addEventListener('input',()=>compare.style.setProperty('--pos',range.value+'%'));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>reduced?el.classList.add('show'):io.observe(el));
+</script></body></html>

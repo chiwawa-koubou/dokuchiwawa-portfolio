@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ヘアサロンの店舗ページ｜自主制作サンプル</title>
+<meta name="description" content="架空のヘアサロンの店舗ページの自主制作サンプルです。メニュー、スタイリスト、アクセスを掲載しています。">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;line-height:1.8;overflow-x:hidden}
+.wrap{width:min(1020px,calc(100% - 40px));margin:auto}
+a,button{-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.sample-bar{background:#2c3336;color:#fff;font-size:12px;padding:8px 0}
+.sample-bar .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sample-bar a{color:#fff;font-weight:700}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.show{opacity:1;transform:none}
+.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:14px 32px;transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s,color .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:scale(.98)}
+section{padding:64px 0}
+h2{font-size:27px;margin:0 0 10px;line-height:1.45;text-wrap:balance}
+.sub{margin:0 0 32px;max-width:680px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;padding:17px 34px 17px 0;position:relative;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";position:absolute;right:4px;top:50%;transform:translateY(-50%);transition:transform .3s}
+details[open] summary:after{transform:translateY(-50%) rotate(45deg)}
+details p{margin:0 0 18px;max-width:760px}
+.note-foot{border-top:1px solid var(--line);padding:30px 0 40px;font-size:13px}
+.note-foot a{font-weight:700}
+@media(max-width:760px){.wrap{width:calc(100% - 32px)}section{padding:48px 0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+
+:root{--ink:#4c3a34;--muted:#857068;--line:#e8dcd4;--main:#a06a5e;--dark:#7d5044;--bg:#faf3ee;--paper:#fff}
+body{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;color:var(--ink);background:var(--bg)}
+header{border-bottom:1px solid var(--line);background:rgba(250,243,238,.96);position:sticky;top:0;z-index:20}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:16px}
+.logo{font-size:20px;letter-spacing:.14em;white-space:nowrap}
+.logo small{display:block;font-size:10px;letter-spacing:.3em;color:var(--muted)}
+nav{display:flex;gap:22px;font-size:13px}
+nav a{color:inherit;text-decoration:none;position:relative;padding:4px 0;white-space:nowrap}
+nav a:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--main);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+nav a:hover:after{transform:scaleX(1)}
+.hero{padding:76px 0 64px;text-align:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;left:50%;top:-190px;transform:translateX(-50%);width:460px;height:460px;border:1px solid #e3cfc2;border-radius:50%}
+.hero:after{content:"";position:absolute;left:50%;top:-150px;transform:translateX(-50%);width:380px;height:380px;border:1px solid #ecdccf;border-radius:50%}
+.hero .wrap{position:relative;z-index:1}
+.kicker{letter-spacing:.34em;font-size:12px;color:var(--main);margin:0 0 18px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:500;line-height:1.55;margin:0 0 18px;text-wrap:balance}
+.lead{color:var(--muted);max-width:560px;margin:0 auto 32px}
+.btn{background:var(--main);color:#fff}
+.btn:hover{background:var(--dark)}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.menu-item{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.menu-item h3{margin:0;font-size:16px;font-weight:500}
+.menu-item p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.menu-item .yen{font-size:18px;white-space:nowrap;color:var(--dark)}
+.staff{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.person{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:30px 24px;text-align:center;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.person:hover{transform:translateY(-6px);box-shadow:0 16px 30px rgba(76,58,52,.1)}
+.avatar{width:84px;height:84px;margin:0 auto 16px;border-radius:50%;background:#f0e2d8;position:relative;overflow:hidden}
+.avatar:before{content:"";position:absolute;left:50%;top:16px;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;background:#d9bda9}
+.avatar:after{content:"";position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);width:62px;height:52px;border-radius:50%;background:#c9a58d}
+.person h3{margin:0 0 4px;font-weight:500}
+.person .role{color:var(--main);font-size:12px;letter-spacing:.18em;margin:0 0 10px}
+.person p{color:var(--muted);font-size:13px;margin:0}
+.access{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+.map{height:240px;border:1px solid var(--line);border-radius:14px;background:#f3e9e0;background-image:linear-gradient(#e7d8cb 1px,transparent 1px),linear-gradient(90deg,#e7d8cb 1px,transparent 1px);background-size:44px 44px;position:relative}
+.map i{position:absolute;left:56%;top:38%;width:18px;height:18px;background:var(--main);border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:11px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{width:110px;color:var(--muted);font-weight:500}
+.note-foot{color:var(--muted)} .note-foot a{color:var(--main)}
+@media(max-width:760px){nav{display:none}.menu-grid,.staff,.access{grid-template-columns:1fr}.hero{padding:56px 0 48px}}
+
+
+/* motion polish: unified easing / tap feedback */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+.reveal,.rv{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+a,button,summary{-webkit-tap-highlight-color:transparent}
+button:active,.btn:active{transform:scale(.98)}
+.card,.item,.dish,.stat,.lesson,.plan,.fix,.lift{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
+.acc .body{transition:grid-template-rows .4s var(--ease)}
+.track{transition:transform .55s var(--ease)}
+.replay{min-height:42px;padding:10px 22px;border:2px solid var(--teal,#176b63);color:var(--teal,#176b63);transition:background .25s var(--ease),color .25s var(--ease),transform .2s var(--ease)}
+.replay:hover{background:var(--teal,#176b63);color:#fff;transform:translateY(-1px)}
+.replay:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.bars i{height:var(--h,auto)}}
+
+/* award-motion v1 */
+.lm{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.lm>span{display:block;transform:translateY(112%);transition:transform 1s cubic-bezier(.22,1,.36,1)}
+.lm:nth-of-type(2)>span{transition-delay:.12s}
+body.award-on .lm>span{transform:none}
+@media(prefers-reduced-motion:reduce){.lm>span{transform:none;transition:none}}
+
+.hero h1{font-size:clamp(34px,6vw,60px)}
+.drift{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);padding:14px 0;letter-spacing:.34em;font-size:13px;color:var(--main);background:var(--paper)}
+.drift span{display:inline-block;transform:translateX(calc(-12% + var(--p,0)*12%));will-change:transform}
+#staff{transition:background .8s ease,color .8s ease;border-radius:36px}
+#staff.flip-on{background:#4c3a34;color:#faf3ee}
+#staff.flip-on .sub{color:#dcc9bf!important}
+#staff.flip-on .person{background:#5a463e;border-color:#6e574c;color:#faf3ee}
+#staff.flip-on .person p{color:#e2d2c8}
+#staff.flip-on .person .role{color:#e8c9b8}
+@media(prefers-reduced-motion:reduce){.drift span{transform:none}#staff{transition:none}}
+
+</style></head><body>
+<div class="sample-bar"><div class="wrap"><span>自主制作サンプル（架空）｜生成画像・写真は使っていません</span><a href="../index.html">ポートフォリオへ戻る</a></div></div>
+
+<header><div class="wrap hd">
+<div class="logo">hair salon aoi<small>HAIR SALON AOI</small></div>
+<nav><a href="#menu">メニュー</a><a href="#staff">スタイリスト</a><a href="#faq">よくある質問</a><a href="#access">アクセス</a></nav>
+</div></header>
+<main>
+<div class="hero"><div class="wrap">
+<p class="kicker">HAIR SALON</p>
+<h1><span class="lm"><span>髪が整うと、</span></span><span class="lm"><span>一日が少し軽くなる。</span></span></h1>
+<p class="lead">架空のヘアサロンの店舗ページです。カウンセリングを大切に、骨格と髪質に合わせたカットをご提案します。</p>
+<a class="btn" href="#access">予約・アクセス</a>
+</div></div>
+
+<div class="drift" data-award-scroll aria-hidden="true"><span>CUT&nbsp;&nbsp;COLOR&nbsp;&nbsp;PERM&nbsp;&nbsp;SPA&nbsp;&nbsp;CUT&nbsp;&nbsp;COLOR&nbsp;&nbsp;PERM&nbsp;&nbsp;SPA&nbsp;&nbsp;CUT&nbsp;&nbsp;COLOR&nbsp;&nbsp;PERM&nbsp;&nbsp;SPA&nbsp;&nbsp;</span></div>
+<section id="menu"><div class="wrap">
+<h2 class="reveal">メニュー</h2>
+<p class="sub reveal" style="color:var(--muted)">料金はすべて税込です。髪の長さにより追加料金がかかる場合があります。</p>
+<div class="menu-grid reveal">
+<div class="menu-item"><div><h3>カット</h3><p>シャンプー・ブロー込み</p></div><span class="yen">5,500円</span></div>
+<div class="menu-item"><div><h3>カラー</h3><p>リタッチは4,400円から</p></div><span class="yen">7,700円〜</span></div>
+<div class="menu-item"><div><h3>パーマ</h3><p>カット込み</p></div><span class="yen">11,000円〜</span></div>
+<div class="menu-item"><div><h3>縮毛矯正</h3><p>カット込み・要相談</p></div><span class="yen">16,500円〜</span></div>
+<div class="menu-item"><div><h3>トリートメント</h3><p>内部補修タイプ</p></div><span class="yen">4,400円〜</span></div>
+<div class="menu-item"><div><h3>ヘッドスパ</h3><p>30分コース</p></div><span class="yen">3,850円</span></div>
+</div>
+</div></section>
+
+<section id="staff" style="padding-top:64px" data-award-flip><div class="wrap">
+<h2 class="reveal">スタイリスト</h2>
+<p class="sub reveal" style="color:var(--muted)">指名料はかかりません。得意なスタイルで選んでください。</p>
+<div class="staff">
+<article class="person reveal"><div class="avatar"></div><h3>青井 ゆき</h3><p class="role">OWNER</p><p>ショートとボブが得意です。朝のスタイリングが楽になるカットを心がけています。</p></article>
+<article class="person reveal"><div class="avatar"></div><h3>森 かな</h3><p class="role">STYLIST</p><p>透明感のあるカラーと、柔らかいパーマの組み合わせが人気です。</p></article>
+<article class="person reveal"><div class="avatar"></div><h3>林 そら</h3><p class="role">STYLIST</p><p>縮毛矯正と髪質改善を担当しています。くせ毛の悩みはご相談ください。</p></article>
+</div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+<h2 class="reveal">よくある質問</h2>
+<div class="reveal">
+<details><summary>予約なしでも大丈夫ですか？</summary><p>空きがあればご案内できますが、週末は混み合うため、事前のご予約をおすすめしています。</p></details>
+<details><summary>カラーだけの来店はできますか？</summary><p>はい。リタッチのみのメニューもご用意しています。所要時間は約60分です。</p></details>
+<details><summary>駐車場はありますか？</summary><p>店舗前に2台分あります。満車の場合は近隣のコインパーキングをご案内します。</p></details>
+</div>
+</div></section>
+
+<section id="access" style="padding-top:0"><div class="wrap">
+<h2 class="reveal">アクセス</h2>
+<div class="access reveal">
+<div class="map" aria-label="地図の置き場所"><i></i></div>
+<table>
+<tr><th>住所</th><td>架空市あおい町1-2-3（架空の住所です）</td></tr>
+<tr><th>営業時間</th><td>10:00〜19:00（最終受付 18:00）</td></tr>
+<tr><th>定休日</th><td>火曜日・第3月曜日</td></tr>
+<tr><th>電話</th><td>000-0000-0000（架空の番号です）</td></tr>
+</table>
+</div>
+</div></section>
+</main>
+<footer class="note-foot"><div class="wrap">
+自主制作サンプルです。店舗・人物・住所はすべて架空で、生成画像・写真は使っていません。<br>
+実装した動き：スクロールリビール、料金・FAQのアコーディオン、ホバー変化。同じ内容を依頼した場合の料金目安は、基本15,000円＋アニメーション全部入り8,000円＝23,000円〜です。<br>
+<a href="../index.html">ポートフォリオへ戻る</a>
+</div></footer>
+
+
+<script>
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>reduced?el.classList.add('show'):io.observe(el));
+// tabs
+document.querySelectorAll('[data-tabs]').forEach(group=>{
+ const btns=group.querySelectorAll('[data-tab]'),panels=group.querySelectorAll('[data-panel]');
+ btns.forEach(b=>b.onclick=()=>{
+  btns.forEach(x=>x.classList.toggle('on',x===b));
+  panels.forEach(pn=>pn.classList.toggle('on',pn.dataset.panel===b.dataset.tab));
+ });
+});
+// count up
+document.querySelectorAll('[data-count]').forEach(el=>{
+ const target=Number(el.dataset.count);
+ if(reduced){el.textContent=target.toLocaleString('ja-JP');return}
+ const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;cio.unobserve(el);
+  const start=performance.now(),dur=1200;
+  const tick=t=>{const k=Math.min(1,(t-start)/dur),ease=1-Math.pow(1-k,3);
+   el.textContent=Math.round(target*ease).toLocaleString('ja-JP');
+   if(k<1)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+ }),{threshold:.4});
+ cio.observe(el);
+});
+// pricing toggle
+document.querySelectorAll('[data-price-toggle]').forEach(group=>{
+ const btns=group.querySelectorAll('button');
+ btns.forEach(b=>b.onclick=()=>{
+  btns.forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('[data-m]').forEach(el=>el.textContent=b.dataset.mode==='y'?el.dataset.y:el.dataset.m);
+  document.querySelectorAll('[data-per]').forEach(el=>el.textContent=b.dataset.mode==='y'?'年額・税込':'月額・税込');
+ });
+});
+</script>
+
+<script>
+/* award-motion v1: scroll-linked progress, line reveal, colour flip */
+(function(){
+ var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.body.classList.add('award-on');
+ var els=[].slice.call(document.querySelectorAll('[data-award-scroll]'));
+ if(!reduced && els.length){
+  var ticking=false;
+  var update=function(){
+   ticking=false;
+   els.forEach(function(el){
+    var r=el.getBoundingClientRect(), vh=innerHeight||1;
+    var p=(vh-r.top)/(vh+r.height);
+    p=Math.max(0,Math.min(1,p));
+    el.style.setProperty('--p',p.toFixed(3));
+   });
+  };
+  var onScroll=function(){if(!ticking){ticking=true;requestAnimationFrame(update)}};
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  update();
+ }
+ var flips=document.querySelectorAll('[data-award-flip]');
+ if(flips.length){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+   e.target.classList.toggle('flip-on',e.isIntersecting);
+  })},{threshold:.35});
+  flips.forEach(function(el){io.observe(el)});
+ }
+})();
+</script>
+</body></html>
