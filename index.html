@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>どくちわわ工房｜LP・ホームページ コーディング作例集</title>
+<meta name="description" content="デザインデータ支給のLP・ホームページコーディング（15,000円〜）と小さな修正（5,000円〜）の作例集です。アニメーション追加にも対応。すべて自主制作サンプルです。">
+<style>
+:root{
+ --ink:#2c3336;--muted:#5f6d74;--line:#dde4e7;--teal:#176b63;--teal-dark:#11544d;
+ --pale:#edf4f2;--sand:#f3ead8;--paper:#fff;--bg:#fcfdfd;
+ --radius:12px;--space-section:72px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:var(--ink);line-height:1.8;background:var(--bg);overflow-x:hidden}
+.wrap{width:min(1060px,calc(100% - 40px));margin:auto}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #7fb8ae;outline-offset:2px}
+.nowrap{white-space:nowrap}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:16px}
+.logo{font-weight:700;white-space:nowrap;flex:none}
+.logo small{display:block;font-size:11px;color:var(--muted);letter-spacing:.16em}
+nav{display:flex;gap:20px;font-size:14px}
+nav a{color:inherit;text-decoration:none;position:relative;padding:4px 0;white-space:nowrap}
+nav a:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav a:hover:after{transform:scaleX(1)}
+.burger{display:none;border:1px solid var(--line);background:#fff;border-radius:9px;width:46px;height:42px;cursor:pointer;flex:none}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);margin:4px auto;transition:transform .3s,opacity .3s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* hero */
+.hero{padding:64px 0 56px;background:var(--pale);background-image:linear-gradient(#e2ece8 1px,transparent 1px),linear-gradient(90deg,#e2ece8 1px,transparent 1px);background-size:56px 56px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:center}
+.kicker{color:var(--teal);font-weight:700;letter-spacing:.14em;font-size:13px;margin:0 0 16px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.4;margin:0 0 20px;text-wrap:balance}
+h1 .ch{display:inline-block;opacity:0;transform:translateY(16px);animation:rise .55s ease forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.lead{word-break:auto-phrase;color:#3d4c52;margin:0 0 14px;max-width:620px}
+.lead strong{color:var(--ink)}
+.hero-note{color:var(--muted);font-size:14px;margin:0 0 30px}
+.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:14px 30px;border-radius:999px;transition:transform .2s,background .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-3px);background:var(--teal-dark)}
+.btn.ghost{background:#fff;color:var(--teal);border:2px solid var(--teal);margin-left:12px}
+.btn.ghost:hover{background:var(--pale)}
+.summary{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:8px 26px}
+.summary dl{margin:0}
+.summary div{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.summary div:last-child{border-bottom:0}
+.summary dt{color:var(--muted);font-size:13px;white-space:nowrap}
+.summary dd{margin:0;font-weight:700;text-align:right}
+.summary dd small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.summary .big{font-size:22px;color:var(--teal)}
+
+
+/* sections */
+section{padding:var(--space-section) 0}
+section.tight{padding-top:0}
+.sec-head{margin:0 0 36px}
+.sec-head .en{color:var(--teal);font-weight:700;letter-spacing:.18em;font-size:12px;margin:0 0 8px}
+h2{font-size:28px;margin:0 0 10px;line-height:1.45;text-wrap:balance}
+.sub{color:var(--muted);margin:0;max-width:700px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* works */
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.work{position:relative;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;transition:transform .28s,box-shadow .28s,border-color .28s}
+.work:hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(44,51,54,.12);border-color:#c4d2d6}
+.work .genre{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--teal)}
+.work h3{margin:8px 0;font-size:20px}
+.work p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.work .motion{border-top:1px dashed var(--line);padding-top:14px;margin:auto 0 16px;font-size:13px;color:#3d4c52}
+.work .motion b{color:var(--teal)}
+.work a{color:var(--teal);font-weight:700;text-decoration:none;position:relative;align-self:flex-start}
+.work a:after{content:"";position:absolute;left:0;bottom:-3px;width:100%;height:2px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.work a:hover:after{transform:scaleX(1)}
+.catalog-banner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;background:var(--sand);border-radius:var(--radius);padding:36px;margin-top:20px}
+.catalog-banner h3{margin:0 0 10px;font-size:22px}
+.catalog-banner p{margin:0;color:#5d5544;max-width:620px}
+
+/* scope */
+.scope-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.scope-box{border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:#fff}
+.scope-box h3{margin:0 0 16px;font-size:18px;display:flex;align-items:center;gap:10px}
+.scope-box h3 svg{width:24px;height:24px;stroke:var(--teal);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.scope-box.no h3 svg{stroke:#a3543f}
+.scope-box ul{margin:0;padding:0;list-style:none}
+.scope-box li{padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.scope-box li:last-child{border-bottom:0}
+.scope-box li small{display:block;color:var(--muted);font-size:13px}
+.scope-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:20px}
+.scope-cards article{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:#fff;transition:transform .25s}
+.scope-cards article:hover{transform:translateY(-5px)}
+.scope-cards svg{width:34px;height:34px;stroke:var(--teal);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.scope-cards h3{margin:14px 0 8px}
+.scope-cards p{margin:0;color:var(--muted);font-size:14px}
+
+/* price */
+.price-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.plan{border:1px solid var(--line);border-radius:var(--radius);padding:30px;background:#fff;transition:transform .25s}
+.plan:hover{transform:translateY(-5px)}
+.plan h3{margin:0 0 6px}
+.plan .price{font-size:36px;font-weight:700;line-height:1.3}
+.plan .price small{font-size:14px;color:var(--muted);font-weight:400}
+.plan p{color:var(--muted);font-size:14px;margin:10px 0 0}
+.plan ul{margin:14px 0 0;padding-left:1.2em;font-size:14px;color:#3d4c52}
+.options{background:var(--pale);border-radius:var(--radius);padding:30px;margin-top:18px}
+.options h3{margin:0 0 14px}
+.options table{width:100%;border-collapse:collapse;font-size:15px}
+.options th,.options td{padding:11px 0;border-bottom:1px solid #d5e2dd;text-align:left;vertical-align:top}
+.options tr:last-child th,.options tr:last-child td{border-bottom:0}
+.options td{text-align:right;font-weight:700;white-space:nowrap;padding-left:20px}
+.options th{font-weight:400}
+.options th small{display:block;color:var(--muted);font-size:13px}
+.options .note{color:var(--muted);font-size:14px;margin:16px 0 0}
+.options .note a{color:var(--teal);font-weight:700}
+
+/* flow */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:0;padding:0;list-style:none}
+.steps li{border-top:3px solid var(--teal);padding-top:18px}
+.steps b{color:var(--teal);display:block;margin-bottom:6px}
+.steps p{margin:0;color:var(--muted);font-size:14px}
+.delivery{margin-top:36px;border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:#fff}
+.delivery h3{margin:0 0 14px}
+.delivery dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.delivery dt{font-weight:700;color:var(--teal);margin-bottom:4px}
+.delivery dd{margin:0;color:#3d4c52;font-size:14px}
+
+/* faq */
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:700;padding:18px 36px 18px 0;position:relative;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"＋";position:absolute;right:4px;top:50%;transform:translateY(-50%);color:var(--teal);transition:transform .3s}
+.faq details[open] summary:after{transform:translateY(-50%) rotate(45deg)}
+.faq details p{margin:0 0 20px;color:#3d4c52;max-width:780px}
+
+/* contact / about */
+.about{background:var(--pale)}
+.about-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px}
+.about p{color:#3d4c52;margin:0 0 16px}
+.contact-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.contact-box h3{margin:0 0 12px}
+.contact-box p{font-size:14px;color:#3d4c52}
+.contact-box ul{margin:0;padding-left:1.2em;font-size:14px;color:#3d4c52}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer nav{gap:18px;font-size:13px}
+
+@media(max-width:860px){
+ .hero-grid{grid-template-columns:1fr;gap:36px}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .delivery dl{grid-template-columns:1fr;gap:18px}
+ .about-grid{grid-template-columns:1fr;gap:32px}
+}
+@media(max-width:760px){
+ :root{--space-section:52px}
+ .wrap{width:calc(100% - 32px)}
+ .burger{display:block}
+ header nav{position:absolute;left:16px;right:16px;top:70px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 18px;flex-direction:column;gap:2px;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s,transform .25s}
+ header nav.open{opacity:1;transform:none;pointer-events:auto}
+ header nav a{padding:12px 0;border-bottom:1px solid var(--line)}
+ header nav a:last-child{border-bottom:0}
+ .hero{padding:48px 0 44px}
+ .btn{display:block;text-align:center}
+ .btn.ghost{margin:12px 0 0}
+ .works,.scope-grid,.scope-cards,.price-grid{grid-template-columns:1fr}
+ .catalog-banner{grid-template-columns:1fr;padding:28px 24px}
+ .catalog-banner .btn{display:block}
+ .options{padding:24px 20px}
+ .summary{padding:4px 20px}
+}
+@media(max-width:480px){
+ .steps{grid-template-columns:1fr}
+ .summary .big{font-size:19px}
+}
+
+/* mini preview */
+.preview{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 20px;background:var(--pv-bg,#f4f6f6);flex:none}
+.pv-bar{display:flex;align-items:center;gap:5px;background:#eef1f2;border-bottom:1px solid var(--line);padding:7px 10px}
+.pv-bar i{width:8px;height:8px;border-radius:50%;background:#c3ced2}
+.pv-bar i:first-child{background:#d99a8a}.pv-bar i:nth-child(2){background:#e3c98f}.pv-bar i:nth-child(3){background:#9fc4b8}
+.pv-url{margin-left:8px;background:#fff;border:1px solid var(--line);border-radius:5px;height:14px;flex:1;max-width:180px}
+.pv-body{height:148px;padding:16px 18px;position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.work:hover .pv-body{transform:translateY(-5px)}
+.pv-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.pv-logo{width:54px;height:9px;border-radius:5px;background:var(--pv-main)}
+.pv-links{display:flex;gap:7px}.pv-links i{width:22px;height:6px;border-radius:3px;background:#b9c4c8}
+.pv-h{height:15px;border-radius:4px;background:var(--pv-ink,#39434a);margin:0 0 8px}
+.pv-h.w60{width:60%}.pv-h.w45{width:45%}
+.pv-line{height:7px;border-radius:4px;background:#c8d2d6;margin:0 0 6px}
+.pv-line.w80{width:80%}.pv-line.w55{width:55%}.pv-line.w70{width:70%}
+.pv-btn{display:inline-block;margin-top:10px;background:var(--pv-main);color:#fff;font-size:10px;font-weight:700;letter-spacing:.08em;padding:6px 16px;border-radius:999px}
+.pv-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.pv-cols i{display:block;height:44px;border-radius:8px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--pv-main)}
+.pv-rows{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 12px}
+.pv-rows i{display:flex;justify-content:space-between;height:20px;border-bottom:1px dashed var(--line);align-items:center}
+.pv-rows i:last-child{border-bottom:0}
+.pv-rows b{width:38%;height:6px;border-radius:3px;background:#aebbc0}
+.pv-rows s{width:16%;height:6px;border-radius:3px;background:var(--pv-main);text-decoration:none}
+.pv-circle{position:absolute;right:18px;top:44px;width:84px;height:84px;border-radius:50%;background:var(--pv-accent,#dcebe6);border:10px solid #fff}
+.pv-split{display:grid;grid-template-columns:1fr 1fr;height:100%;margin:-16px -18px}
+.pv-split>div{padding:16px 18px}
+.pv-split .old{background:#e8e4da}.pv-split .new{background:#fff}
+.pv-tag{font-size:9px;font-weight:700;letter-spacing:.14em;color:var(--pv-main);margin:0 0 8px}
+.pv-product{position:absolute;right:26px;top:40px;width:74px;height:88px;background:var(--pv-main);border-radius:6px 6px 14px 14px}
+.pv-product:before{content:"";position:absolute;left:18px;top:-22px;width:38px;height:34px;border:7px solid var(--pv-main);border-bottom:0;border-radius:24px 24px 0 0}
+.pv-thumbs{display:flex;gap:7px;margin-top:14px}
+.pv-thumbs i{width:34px;height:26px;border-radius:6px;background:#fff;border:1px solid var(--line)}
+.pv-thumbs i:first-child{border:2px solid var(--pv-main)}
+.pv-strip{margin:0 -18px 14px;background:var(--pv-main);color:#fff;font-size:9px;font-weight:700;letter-spacing:.2em;padding:5px 18px;white-space:nowrap;overflow:hidden}
+.pv-dash{position:absolute;right:16px;top:38px;width:150px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
+.pv-bars{display:flex;align-items:flex-end;gap:6px;height:52px;margin-top:8px}
+.pv-bars i{flex:1;background:var(--pv-main);border-radius:3px 3px 0 0}
+.pv-price{font-size:20px;font-weight:700;color:var(--pv-main);line-height:1.2}
+.pv-tabs{display:flex;gap:6px;margin-top:12px}
+.pv-tabs i{font-style:normal;font-size:9px;font-weight:700;padding:4px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:#7a878d}
+.pv-tabs i:first-child{background:var(--pv-main);border-color:var(--pv-main);color:#fff}
+
+/* estimator */
+.estimator{margin-top:18px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:30px}
+.estimator h3{margin:0 0 6px;font-size:20px}
+.estimator .est-sub{color:var(--muted);font-size:14px;margin:0 0 24px}
+.est-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:36px}
+.est-field{margin:0 0 22px}
+.est-field>legend,.est-label{font-weight:700;font-size:14px;margin:0 0 10px;padding:0}
+.est-field{border:0;padding:0}
+.stepper{display:inline-flex;width:fit-content;max-width:100%;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.stepper button{width:44px;height:44px;border:0;background:var(--pale);font-size:18px;cursor:pointer;color:var(--teal-dark);transition:background .2s}
+.stepper button:hover{background:#dcebe6}
+.stepper button:active{transform:scale(.94)}
+.stepper output{min-width:76px;text-align:center;font-weight:700}
+.stepper output small{color:var(--muted);font-weight:400}
+.est-hint{color:var(--muted);font-size:13px;margin:8px 0 0}
+.radio-list{display:grid;gap:8px}
+.radio-list label{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:12px 16px;cursor:pointer;font-size:14px;transition:border-color .2s,background .2s}
+.radio-list label:hover{border-color:#a9c6bf}
+.radio-list label:has(input:checked){border-color:var(--teal);background:var(--pale)}
+.radio-list input{accent-color:var(--teal);width:18px;height:18px;flex:none}
+.radio-list .r-price{margin-left:auto;font-weight:700;white-space:nowrap}
+.parts-count{margin-top:10px;display:none;align-items:center;gap:14px}
+.parts-count.on{display:flex}
+.est-result{background:var(--pale);border-radius:var(--radius);padding:24px;align-self:start;position:sticky;top:96px}
+.est-result .r-label{font-size:13px;color:var(--muted);margin:0}
+.est-total{font-size:40px;font-weight:700;line-height:1.25;color:var(--teal-dark)}
+.est-total small{font-size:15px;color:var(--muted);font-weight:400}
+.est-break{list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px solid #d5e2dd;font-size:13px;color:#3d4c52}
+.est-break li{display:flex;justify-content:space-between;gap:14px;padding:4px 0}
+.est-break b{white-space:nowrap}
+.est-cap{color:#a3543f;font-size:13px;font-weight:700;margin:12px 0 0;display:none}
+.est-cap.on{display:block}
+.est-note{color:var(--muted);font-size:13px;margin:16px 0 0}
+@media(max-width:860px){.est-grid{grid-template-columns:1fr;gap:8px}.est-result{position:static}}
+@media(max-width:760px){.estimator{padding:24px 20px}.pv-body{height:138px}}
+
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+.reveal{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.work,.plan,.scope-cards article{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
+.btn{transition:transform .25s var(--ease),background .25s var(--ease)}
+.btn:active{transform:translateY(0) scale(.98)}
+a,button{-webkit-tap-highlight-color:transparent}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal,h1 .ch{opacity:1;transform:none}}
+</style></head><body>
+<header><div class="wrap hd">
+<div class="logo">どくちわわ工房<small>WEB CODING</small></div>
+<button class="burger" id="burger" aria-expanded="false" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+<nav id="nav"><a href="#works">作例</a><a href="#scope">対応範囲</a><a href="#price">料金目安</a><a href="#flow">進め方</a><a href="#faq">よくある質問</a><a href="#contact">ご相談</a></nav>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap hero-grid">
+<div>
+<p class="kicker">LP・ホームページ コーディング</p>
+<h1 id="headline">デザイン通りに、<br>きっちり組みます。</h1>
+<p class="lead"><strong>デザインデータと素材をご用意いただける案件</strong>を中心に、HTML・CSSでPC・スマホ対応のページを制作します。制作会社・デザイナーの方の<strong class="nowrap">コーディング外注先</strong>としてもご相談ください。</p>
+<p class="hero-note">アニメーションの追加にも対応しています。</p>
+<a class="btn" href="#works">作例を見る</a><a class="btn ghost" href="samples/animation-catalog.html">アニメーション見本</a>
+</div>
+<div class="summary" aria-label="料金と納品の概要">
+<dl>
+<div><dt>LPコーディング</dt><dd><span class="big">15,000円〜</span><small>1ページ・PC/スマホ対応</small></dd></div>
+<div><dt>小さな修正</dt><dd><span class="big">5,000円〜</span><small>修正3か所まで</small></dd></div>
+<div><dt>アニメーション</dt><dd>+4,000円〜<small>全部入りパック +8,000円</small></dd></div>
+<div><dt>納品形式</dt><dd>HTML・CSS一式<small>確認用ページで事前確認</small></dd></div>
+<div><dt>修正</dt><dd>表示の違い 2回まで<small>デザイン変更は別途見積もり</small></dd></div>
+</dl>
+</div>
+</div></div>
+
+
+<section id="works"><div class="wrap">
+<div class="sec-head reveal">
+<p class="en">WORKS</p>
+<h2>作例</h2>
+<p class="sub">すべて自主制作サンプルです。店舗・会社・講座は架空で、生成画像や写真は使わず、文字とCSS、インラインSVGだけで構成しています。全ページPC・スマホ対応で、アニメーションは全部入りの見本として実装しています。作例は12点あります。各作例に、同じ内容を依頼した場合の料金目安を添えています。</p>
+</div>
+<div class="works">
+
+<article class="work reveal"><div class="genre">LP｜ピラティススタジオ</div>
+<div class="preview" aria-hidden="true" style="--pv-bg:#f2f5ef;--pv-main:#7d9b76;--pv-accent:#dfe9d8"><div class="pv-bar"><i></i><i></i><i></i><span class="pv-url"></span></div><div class="pv-body"><div class="pv-nav"><span class="pv-logo"></span><span class="pv-links"><i></i><i></i><i></i></span></div><div class="pv-circle"></div><p class="pv-tag">TRIAL LESSON</p><div class="pv-h w45"></div><div class="pv-line w55"></div><div class="pv-line w45" style="width:42%"></div><span class="pv-btn">体験を予約</span></div></div>
+<h3>体験レッスンLP</h3>
+<p>料金、体験の流れ、よくある質問までを1ページに。スマホでは予約ボタンが画面下に固定されます。</p>
+<p class="motion">実装した動き：大きな見出し、視差、背景色の切り替え、スクロールリビール<br>料金目安：基本15,000円 ＋ スクロール一式<b>4,000円</b> ＝ <b>19,000円〜</b></p>
+<a href="samples/pilates-lp.html">サンプルを見る</a></article>
+
+<article class="work reveal"><div class="genre">クリニック｜歯科</div>
+<div class="preview" aria-hidden="true" style="--pv-bg:#eef5f7;--pv-main:#3d7e96"><div class="pv-bar"><i></i><i></i><i></i><span class="pv-url"></span></div><div class="pv-body"><div class="pv-nav"><span class="pv-logo"></span><span class="pv-links"><i></i><i></i><i></i></span></div><div class="pv-h w60"></div><div class="pv-line w80"></div><div class="pv-rows"><i><b></b><s></s></i><i><b></b><s></s></i><i><b></b><s></s></i></div></div></div>
+<h3>歯科クリニックサイト</h3>
+<p>診療時間表、診療内容、初診の流れ。清潔感のある配色で、情報を探しやすく整理しました。</p>
+<p class="motion">実装した動き：スクロールリビール、カードの浮き上がり<br>料金目安：基本15,000円 ＋ スクロール一式<b>4,000円</b> ＝ <b>19,000円〜</b></p>
+<a href="samples/dental-clinic.html">サンプルを見る</a></article>
+
+<article class="work reveal"><div class="genre">飲食店｜食堂</div>
+<div class="preview" aria-hidden="true" style="--pv-bg:#f7f1e6;--pv-main:#8a5a3b;--pv-ink:#4a3a2c"><div class="pv-bar"><i></i><i></i><i></i><span class="pv-url"></span></div><div class="pv-body"><p class="pv-tag" style="text-align:center">お品書き</p><div class="pv-h w45" style="margin-left:auto;margin-right:auto"></div><div class="pv-rows"><i><b></b><s></s></i><i><b></b><s></s></i><i><b></b><s></s></i></div></div></div>
+<h3>食堂の店舗ページ</h3>
+<p>お品書きの価格表、店舗情報、地図の置き場所。明朝体で落ち着いた雰囲気にしています。</p>
+<p class="motion">実装した動き：大きな見出し、固定ヒーローに重なるスクロール、リビール<br>料金目安：基本15,000円 ＋ スクロール一式<b>4,000円</b> ＝ <b>19,000円〜</b></p>
+<a href="samples/restaurant.html">サンプルを見る</a></article>
+
+<article class="work reveal"><div class="genre">会社サイト｜製造業</div>
+<div class="preview" aria-hidden="true" style="--pv-bg:#eef0f2;--pv-main:#33506b;--pv-ink:#24313c"><div class="pv-bar"><i></i><i></i><i></i><span class="pv-url"></span></div><div class="pv-body"><div class="pv-nav"><span class="pv-logo"></span><span class="pv-links"><i></i><i></i><i></i></span></div><div class="pv-h w60"></div><div class="pv-line w80"></div><div class="pv-cols"><i></i><i></i><i></i></div></div></div>
+<h3>製造会社のトップページ</h3>
+<p>事業内容、数字での強み、お知らせ、会社概要。堅い業種向けの構成です。</p>
+<p class="motion">実装した動き：スクロールリビール、数字カードの浮き上がり<br>料金目安：基本15,000円 ＋ スクロール一式<b>4,000円</b> ＝ <b>19,000円〜</b></p>
+<a href="samples/corporate.html">サンプルを見る</a></article>
+
+<article class="work reveal"><div class="genre">EC｜商品ページ</div>
+<div class="preview" aria-hidden="true" style="--pv-bg:#f6f2ec;--pv-main:#b0764a;--pv-ink:#3d342a"><div class="pv-bar"><i></i><i></i><i></i><span class="pv-url"></span></div><div class="pv-body"><div class="pv-nav"><span class="pv-logo"></span><span class="pv-links"><i></i><i></i><i></i></span></div><div class="pv-product"></div><p class="pv-tag">CANVAS TOTE</p><div class="pv-price">4,980円</div><div class="pv-line w45" style="margin-top:10px"></div><div class="pv-thumbs"><i></i><i></i><i></i></div></div></div>
+<h3>トートバッグ商品ページ</h3>
+<p>画像切り替え、色選択、数量変更、タブ切り替え。写真の代わりにCSS図形で商品を表現しています。実際の案件では、いただいた商品写真を使います。</p>
+<p class="motion">実装した動き：横に流れる大きな文字、色で背景が切り替わる商品画面、タブ<br>料金目安：基本15,000円 ＋ 動く部品<b>1点2,000円〜</b></p>
+<a href="samples/ec-product.html">サンプルを見る</a></article>
+
+<article class="work reveal"><div class="genre">講座LP｜オンライン</div>
+<div class="preview" aria-hidden="true" style="--pv-bg:#fdf6e9;--pv-main:#c07a2c;--pv-ink:#40342a"><div class="pv-bar"><i></i><i></i><i></i><span class="pv-url"></span></div><div class="pv-body"><div class="pv-strip">文章講座 ・ 全6回 ・ 添削つき ・ 文章講座 ・ 全6回</div><div class="pv-h w60"></div><div class="pv-line w80"></div><span class="pv-btn">申し込む</span></div></div>
+<h3>文章講座のLP</h3>
+<p>カリキュラム、受講料、よくある質問。申し込みにつながる構成の見本です。</p>
+<p class="motion">実装した動き：マーキー、カウントアップ、背景図形、リビール<br>料金目安：基本15,000円 ＋ 全部入り<b>8,000円</b> ＝ <b>23,000円〜</b></p>
+<a href="samples/seminar-lp.html">サンプルを見る</a></article>
+
+<article class="work reveal"><div class="genre">部品集｜料金・FAQ・フォーム</div>
+<div class="preview" aria-hidden="true" style="--pv-bg:#eef4f2;--pv-main:#176b63"><div class="pv-bar"><i></i><i></i><i></i><span class="pv-url"></span></div><div class="pv-body"><div class="pv-tabs"><i>月額</i><i>年額</i></div><div class="pv-cols"><i></i><i style="border-top-color:#c07a2c"></i><i></i></div><div class="pv-rows"><i><b></b><s></s></i><i><b></b><s></s></i></div></div></div>
+<h3>よく使う部品集</h3>
+<p>料金表の月額・年額切り替え、アコーディオン、入力チェックつきフォーム、ハンバーガーメニュー。</p>
+<p class="motion">実装した動き：料金切り替え、アコーディオン、フォームチェック、メニュー<br>料金目安：動く部品<b>1点2,000円〜</b>（コーディングと合わせて）</p>
+<a href="samples/parts.html">サンプルを見る</a></article>
+
+<article class="work reveal"><div class="genre">修正｜ビフォーアフター</div>
+<div class="preview" aria-hidden="true" style="--pv-bg:#fff;--pv-main:#176b63"><div class="pv-bar"><i></i><i></i><i></i><span class="pv-url"></span></div><div class="pv-body"><div class="pv-split"><div class="old"><p class="pv-tag" style="color:#8a7f63">BEFORE</p><div class="pv-line"></div><div class="pv-line w80"></div><div class="pv-line w70"></div><div class="pv-line w55"></div></div><div class="new"><p class="pv-tag">AFTER</p><div class="pv-h w60"></div><div class="pv-line w80"></div><span class="pv-btn">予約する</span></div></div></div></div>
+<h3>サイト修正の比較</h3>
+<p>既存ページの小さな修正で、読みやすさがどう変わるかをバーで比べられます。</p>
+<p class="motion">実装した動き：比較スライダー、スクロールリビール<br>料金目安：小さな修正<b>5,000円〜</b>（修正3か所まで）</p>
+<a href="samples/before-after.html">サンプルを見る</a></article>
+
+
+<article class="work reveal"><div class="genre">美容サロン｜ヘアサロン</div>
+<div class="preview" aria-hidden="true" style="--pv-bg:#faf3ee;--pv-main:#a06a5e;--pv-ink:#4c3a34"><div class="pv-bar"><i></i><i></i><i></i><span class="pv-url"></span></div><div class="pv-body"><div class="pv-nav"><span class="pv-logo"></span><span class="pv-links"><i></i><i></i><i></i></span></div><p class="pv-tag">HAIR SALON</p><div class="pv-h w60"></div><div class="pv-line w55"></div><span class="pv-btn">予約する</span></div></div>
+<h3>ヘアサロンの店舗ページ</h3>
+<p>メニューと料金、スタイリスト紹介、アクセス。明朝体と落ち着いた配色で、上品な雰囲気にしています。</p>
+<p class="motion">実装した動き：大きな見出し、横流れの帯、背景色の切り替え、リビール<br>料金目安：基本15,000円 ＋ 全部入り<b>8,000円</b> ＝ <b>23,000円〜</b></p>
+<a href="samples/salon.html">サンプルを見る</a></article>
+
+<article class="work reveal"><div class="genre">不動産｜物件紹介</div>
+<div class="preview" aria-hidden="true" style="--pv-bg:#eef1f4;--pv-main:#2e4a67;--pv-ink:#26313b"><div class="pv-bar"><i></i><i></i><i></i><span class="pv-url"></span></div><div class="pv-body"><div class="pv-nav"><span class="pv-logo"></span><span class="pv-links"><i></i><i></i><i></i></span></div><div class="pv-price">2,980万円</div><div class="pv-tabs"><i>すべて</i><i>2LDK</i><i>3LDK</i></div><div class="pv-cols"><i></i><i></i><i></i></div></div></div>
+<h3>中古マンションの物件紹介</h3>
+<p>価格、間取り、物件概要、周辺情報。間取りタブの切り替えと、写真の代わりのCSS図形で構成しています。</p>
+<p class="motion">実装した動き：間取りタブ、スクロールリビール、数字の強調<br>料金目安：基本15,000円 ＋ 全部入り<b>8,000円</b> ＝ <b>23,000円〜</b></p>
+<a href="samples/realestate.html">サンプルを見る</a></article>
+
+<article class="work reveal"><div class="genre">学習塾｜スクール</div>
+<div class="preview" aria-hidden="true" style="--pv-bg:#f2f7ec;--pv-main:#4d7c3a;--pv-ink:#33402a"><div class="pv-bar"><i></i><i></i><i></i><span class="pv-url"></span></div><div class="pv-body"><div class="pv-nav"><span class="pv-logo"></span><span class="pv-links"><i></i><i></i><i></i></span></div><div class="pv-h w60"></div><div class="pv-line w80"></div><div class="pv-tabs"><i>小学生</i><i>中学生</i><i>高校生</i></div><span class="pv-btn">無料体験</span></div></div>
+<h3>学習塾の入塾案内ページ</h3>
+<p>学年別コース、月謝表、合格実績のカウントアップ、よくある質問。明るく、保護者が読みやすい構成です。</p>
+<p class="motion">実装した動き：コースタブ、カウントアップ、アコーディオン<br>料金目安：基本15,000円 ＋ 全部入り<b>8,000円</b> ＝ <b>23,000円〜</b></p>
+<a href="samples/school.html">サンプルを見る</a></article>
+
+<article class="work reveal"><div class="genre">SaaS｜WebサービスLP</div>
+<div class="preview" aria-hidden="true" style="--pv-bg:#232a30;--pv-main:#2f9e8f;--pv-ink:#eef3f2"><div class="pv-bar"><i></i><i></i><i></i><span class="pv-url"></span></div><div class="pv-body"><div class="pv-nav"><span class="pv-logo"></span><span class="pv-links"><i></i><i></i><i></i></span></div><div class="pv-dash"><div class="pv-line w55"></div><div class="pv-bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:85%"></i><i style="height:100%"></i></div></div><div class="pv-h w45"></div><div class="pv-line" style="width:38%"></div><span class="pv-btn">無料で始める</span></div></div>
+<h3>業務ツールのサービスLP</h3>
+<p>ダッシュボードのCSS再現、機能紹介、料金の月額・年額切り替え。ダーク配色の見本です。</p>
+<p class="motion">実装した動き：グラフのバーアニメーション、料金切り替え、リビール<br>料金目安：基本15,000円 ＋ 全部入り<b>8,000円</b> ＝ <b>23,000円〜</b></p>
+<a href="samples/saas.html">サンプルを見る</a></article>
+
+</div>
+
+<div class="catalog-banner reveal">
+<div>
+<h3>アニメーション見本カタログ</h3>
+<p>スクロールリビール、カウントアップ、カルーセル、タブ、モーダルなど、追加できる動き20種を実際に動かして見せています。料金区分ごとに整理してあるので、付けたい動きと追加料金がそのまま分かります。</p>
+</div>
+<a class="btn" href="samples/animation-catalog.html">見本を見る</a>
+</div>
+</div></section>
+
+<section id="scope" class="tight"><div class="wrap">
+<div class="sec-head reveal">
+<p class="en">SCOPE</p>
+<h2>対応範囲</h2>
+<p class="sub">デザインと素材をご用意いただける案件を中心に対応します。対応外のことも先に書いておきますので、見積もりの前に判断できます。</p>
+</div>
+<div class="scope-cards">
+<article class="reveal"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg>
+<h3>LP・HPコーディング</h3><p>Figmaなどのデザインデータをもとに、HTML・CSSで組みます。ファイル一式で納品します。</p></article>
+<article class="reveal"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+<h3>スマホ対応</h3><p>PCとスマホの両方で崩れず、読みやすく、押しやすい表示に調整します。</p></article>
+<article class="reveal"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13 7 4 4"/></svg>
+<h3>小さな修正・更新</h3><p>文字や画像の差し替え、料金・営業時間の変更、スマホ表示のずれの調整など。</p></article>
+</div>
+<div class="scope-grid">
+<div class="scope-box reveal">
+<h3><svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg>対応できること</h3>
+<ul>
+<li>デザインデータ支給のコーディング<small>Figmaなどのデザインデータ、文章・画像素材をご用意ください</small></li>
+<li>PC・スマホ対応（レスポンシブ）<small>スマホだけ、PCだけのデザイン支給でも相談できます</small></li>
+<li>アニメーションの追加<small>スクロールリビール、カルーセル、タブなど。見本カタログ参照</small></li>
+<li>既存ページの小さな修正<small>文字・画像の差し替え、表示のずれの調整など</small></li>
+<li>確認用ページでの事前確認<small>納品前に実際の表示を見て確認できます</small></li>
+</ul>
+</div>
+<div class="scope-box no reveal">
+<h3><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>対応外のこと</h3>
+<ul>
+<li>デザイン制作<small>基本料金には含まれません。内容により要相談です</small></li>
+<li>文章作成・画像制作<small>生成画像も使いません。素材は支給をお願いします</small></li>
+<li>本番サーバーへの直接作業<small>ファイル納品、または確認環境での作業に限ります</small></li>
+<li>継続的な保守・運用<small>更新は都度、小さな修正としてお受けします</small></li>
+<li>決済・会員機能などのシステム開発<small>静的ページのコーディングが中心です</small></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="price" class="tight"><div class="wrap">
+<div class="sec-head reveal">
+<p class="en">PRICE</p>
+<h2>料金目安</h2>
+<p class="sub">実績作りのための初期価格です。デザインデータと素材を確認してから、正式な金額と納期をお伝えします。見積もりの段階で費用はかかりません。</p>
+</div>
+<div class="price-grid">
+<div class="plan reveal"><h3>LPコーディング</h3><div class="price">15,000円〜 <small>/ 1ページ</small></div>
+<p>PC・スマホ対応、HTML・CSS・画像ファイル一式の納品。ホバーの変化程度の軽い動きまで含みます。</p>
+<ul>
+<li>下層ページの追加：1ページ 5,000円〜</li>
+<li>納期の目安：素材がそろってから3〜5営業日</li>
+<li>修正：表示の違いは2回まで</li>
+</ul></div>
+<div class="plan reveal"><h3>小さな修正・更新</h3><div class="price">5,000円〜 <small>/ 修正3か所まで</small></div>
+<p>文字・画像の差し替え、料金や営業時間の変更、スマホ表示のずれの調整など。ファイル一式、または確認環境で作業します。</p>
+<ul>
+<li>追加の修正：1か所 1,500円〜</li>
+<li>納期の目安：1〜3営業日</li>
+<li>本番サーバーの直接変更はお受けしていません</li>
+</ul></div>
+</div>
+<div class="options reveal">
+<h3>アニメーションのオプション</h3>
+<table>
+<tr><th>スクロールアニメーション一式<small>スクロールリビール、大きな見出し、視差、背景色の切り替え、横に流れる大きな文字、固定ヒーローなど</small></th><td>+4,000円</td></tr>
+<tr><th>動く部品<small>カルーセル、タブ、アコーディオン、モーダル、ビフォーアフター比較など</small></th><td>1点 +2,000円</td></tr>
+<tr><th>アニメーション全部入りパック<small>スクロール一式の動きと動く部品を、まとめて付ける場合</small></th><td>+8,000円</td></tr>
+</table>
+<p class="note">動きの見本は<a href="samples/animation-catalog.html">アニメーション見本カタログ</a>で、料金区分ごとに確認できます。動きを減らす設定（prefers-reduced-motion）の端末では、アニメーションを止める実装にします。</p>
+</div>
+
+<div class="estimator reveal" id="estimator">
+<h3>料金の見積もりシミュレーター</h3>
+<p class="est-sub">条件を選ぶと、合計の目安がその場で出ます。正式な金額は、デザインデータと素材を確認してからお伝えします。</p>
+<div class="est-grid">
+<div>
+<div class="est-field">
+<p class="est-label" id="pages-label">ページ数</p>
+<div class="stepper" role="group" aria-labelledby="pages-label">
+<button type="button" data-step="pages:-1" aria-label="ページ数を減らす">−</button>
+<output id="pages-out">1 <small>ページ</small></output>
+<button type="button" data-step="pages:1" aria-label="ページ数を増やす">＋</button>
+</div>
+<p class="est-hint">1ページ目 15,000円、下層ページは1ページ追加ごとに +5,000円です。</p>
+</div>
+
+<fieldset class="est-field">
+<legend>アニメーション</legend>
+<div class="radio-list" id="anim-list">
+<label><input type="radio" name="anim" value="none" checked>なし（ホバーの変化程度まで）<span class="r-price">+0円</span></label>
+<label><input type="radio" name="anim" value="scroll">スクロールアニメーション一式<span class="r-price">+4,000円</span></label>
+<label><input type="radio" name="anim" value="parts">動く部品（カルーセル、タブなど）<span class="r-price">1点 +2,000円</span></label>
+<label><input type="radio" name="anim" value="all">アニメーション全部入りパック<span class="r-price">+8,000円</span></label>
+</div>
+<div class="parts-count" id="parts-count">
+<span class="est-label" style="margin:0" id="parts-label">動く部品の個数</span>
+<div class="stepper" role="group" aria-labelledby="parts-label">
+<button type="button" data-step="parts:-1" aria-label="部品の個数を減らす">−</button>
+<output id="parts-out">1 <small>点</small></output>
+<button type="button" data-step="parts:1" aria-label="部品の個数を増やす">＋</button>
+</div>
+</div>
+</fieldset>
+
+<div class="est-field" style="margin-bottom:0">
+<p class="est-label" id="fix-label">小さな修正（既存ページの修正も一緒に頼む場合）</p>
+<div class="stepper" role="group" aria-labelledby="fix-label">
+<button type="button" data-step="fixes:-1" aria-label="修正箇所を減らす">−</button>
+<output id="fixes-out">0 <small>か所</small></output>
+<button type="button" data-step="fixes:1" aria-label="修正箇所を増やす">＋</button>
+</div>
+<p class="est-hint">修正3か所まで 5,000円、追加は1か所ごとに +1,500円です。頼まない場合は0か所のままにしてください。</p>
+</div>
+</div>
+
+<div class="est-result">
+<p class="r-label">合計の目安（税込の想定）</p>
+<div class="est-total"><span id="est-total-num">15,000</span><small> 円〜</small></div>
+<ul class="est-break" id="est-break"></ul>
+<p class="est-cap" id="est-cap">動く部品の単品合計が全部入りパックを超えるため、アニメーションは全部入りパックの8,000円で計算しています。</p>
+<p class="est-note">あくまで目安です。デザインの複雑さや素材の状態により前後します。見積もりの段階で費用はかかりません。</p>
+</div>
+</div>
+</div>
+</div></section>
+
+<section id="flow" class="tight"><div class="wrap">
+<div class="sec-head reveal">
+<p class="en">FLOW</p>
+<h2>制作の進め方</h2>
+<p class="sub">作業範囲、金額、修正回数を、始める前に確認します。途中で範囲が増える場合は、先に金額をお伝えしてから進めます。</p>
+</div>
+<ol class="steps">
+<li class="reveal"><b>1. 相談</b><p>デザインデータの形式、ページ数、素材の有無、希望納期を教えてください。</p></li>
+<li class="reveal"><b>2. 見積もり</b><p>作業範囲、金額、納期、修正回数を事前に確認します。</p></li>
+<li class="reveal"><b>3. コーディング</b><p>PC・スマホの表示を確認しながら組みます。途中で確認用ページをお見せします。</p></li>
+<li class="reveal"><b>4. 納品</b><p>HTML・CSS・画像ファイル一式で納品します。表示の違いは2回まで修正します。</p></li>
+</ol>
+<div class="delivery reveal">
+<h3>納品と修正について</h3>
+<dl>
+<div><dt>納品形式</dt><dd>HTML・CSS・JavaScript・画像ファイル一式（zip）で納品します。サーバーへのアップロードは含みません。</dd></div>
+<div><dt>修正の範囲</dt><dd>デザインとの表示の違いは2回まで修正します。デザイン自体の変更や、ページ・部品の追加は別途見積もりです。</dd></div>
+<div><dt>納期の目安</dt><dd>LP 1ページは素材がそろってから3〜5営業日、小さな修正は1〜3営業日が目安です。内容により前後します。</dd></div>
+</dl>
+</div>
+</div></section>
+
+<section id="faq" class="tight"><div class="wrap">
+<div class="sec-head reveal">
+<p class="en">FAQ</p>
+<h2>よくある質問</h2>
+</div>
+<div class="faq reveal">
+<details><summary>AIを使っていますか？</summary>
+<p>制作補助にAIを使います。ただし、表示確認と最終調整は自分で行い、PC・スマホの実画面で崩れがないかを確認してから納品します。生成画像は使わず、ご用意いただいた素材をそのまま使います。AIっぽい見た目にならないよう、余白や文字の読みやすさ、改行の位置を整えます。</p></details>
+<details><summary>素材は何を用意すればいいですか？</summary>
+<p>デザインデータ（Figmaなど）、掲載する文章、画像素材をご用意ください。デザインがスマホ版だけ、PC版だけの場合も、もう一方の表示はこちらで調整して相談できます。素材が一部そろっていない場合は、見積もりのときに教えてください。</p></details>
+<details><summary>納期はどれくらいですか？</summary>
+<p>LP 1ページは、素材がそろってから3〜5営業日が目安です。小さな修正は1〜3営業日です。アニメーション全部入りや下層ページが多い場合は、見積もりのときに納期をお伝えします。</p></details>
+<details><summary>アニメーションを付けると、いくらになりますか？</summary>
+<p>大きな見出しや視差、背景色の切り替えなどを含むスクロールアニメーション一式が+4,000円、カルーセルやタブなどの動く部品が1点+2,000円、まとめて付ける全部入りパックが+8,000円です。たとえばLP基本15,000円に全部入りを付けると23,000円〜になります。動きの見本はアニメーション見本カタログで確認できます。</p></details>
+<details><summary>修正は何回までできますか？</summary>
+<p>いただいたデザインとの表示の違いは、2回まで修正します。デザイン自体の変更、文章の大幅な差し替え、ページや部品の追加は、範囲を確認して別途見積もりをお伝えします。</p></details>
+<details><summary>初めての依頼でも大丈夫ですか？</summary>
+<p>大丈夫です。まずは範囲の小さい1件からお試しください。作業範囲、金額、納期、修正回数を始める前に確認し、途中で範囲が増える場合は先に金額をお伝えしてから進めます。</p></details>
+<details><summary>表示確認はどこまでしますか？</summary>
+<p>PCとスマホの表示を確認しながら組み、納品前に確認用ページで実際の表示を見ていただきます。デザインとの表示の違いは2回まで修正します。</p></details>
+<details><summary>ファイル構成や命名のルールは合わせられますか？</summary>
+<p>制作会社・デザイナーの方で、既存のファイル構成やクラス名のルールがある場合は、事前に教えていただければできる範囲で合わせます。</p></details>
+<details><summary>いただいた素材やデザインはどう扱いますか？</summary>
+<p>ご依頼の作業以外には使いません。作例として公開する場合も、事前に許可をいただいたものだけにします。</p></details>
+<details><summary>WordPressへの組み込みはできますか？</summary>
+<p>現在は静的ファイル（HTML・CSS一式）の納品が中心で、WordPressへの組み込みや本番サーバーへの直接作業はお受けしていません。納品したファイルを、貴社の環境に組み込んでいただく形になります。</p></details>
+<details><summary>見積もりだけでも大丈夫ですか？</summary>
+<p>大丈夫です。デザインデータの形式、ページ数、素材の有無、希望納期を教えていただければ、金額と納期をお伝えします。見積もりの段階で費用はかかりません。</p></details>
+</div>
+</div></section>
+
+<section class="about" id="contact"><div class="wrap">
+<div class="sec-head reveal">
+<p class="en">CONTACT</p>
+<h2>ご相談について</h2>
+</div>
+<div class="about-grid">
+<div class="reveal">
+<p>制作補助にAIを使いますが、表示確認と最終調整は自分で行います。生成画像は使わず、ご用意いただいた素材をそのまま使います。</p>
+<p>このページの作例はすべて自主制作サンプルで、実在の店舗・会社・講座ではありません。料金は実績作りのための初期価格です。</p>
+<p>デザインはあるけれどコーディングの手が足りない、という制作会社・デザイナーの方からの継続的なご相談も歓迎します。</p>
+</div>
+<div class="contact-box reveal">
+<h3>相談のしかた</h3>
+<p>現在、ご依頼・ご相談はクラウドワークス／ココナラ経由で受け付ける形を準備しています。メッセージでは、次のことを教えていただけると見積もりが早くなります。</p>
+<ul>
+<li>デザインデータの形式（Figmaなど）</li>
+<li>ページ数と、スマホ対応の要否</li>
+<li>文章・画像素材がそろっているか</li>
+<li>希望納期</li>
+<li>アニメーション追加の希望（見本カタログの名前でOKです）</li>
+</ul>
+</div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div>どくちわわ工房｜LP・ホームページ コーディング<br>作例はすべて自主制作サンプル（架空）です。生成画像・写真は使っていません。</div>
+<nav><a href="#works">作例</a><a href="#price">料金目安</a><a href="#faq">よくある質問</a><a href="samples/animation-catalog.html">アニメーション見本</a></nav>
+</div></footer>
+<script>
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// headline chars (keep <br>)
+const h=document.getElementById('headline');
+if(!reduced){
+ const nodes=[...h.childNodes];h.textContent='';let i=0;
+ nodes.forEach(n=>{
+  if(n.nodeName==='BR'){h.appendChild(document.createElement('br'));return}
+  [...n.textContent].forEach(c=>{const s=document.createElement('span');s.className='ch';s.textContent=c;s.style.animationDelay=(i++*0.045)+'s';h.appendChild(s)});
+ });
+}
+// reveal
+const targets=document.querySelectorAll('.reveal');
+if(reduced){targets.forEach(el=>el.classList.add('show'))}
+else{
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+ targets.forEach(el=>io.observe(el));
+}
+// hamburger
+const burger=document.getElementById('burger'),nav=document.getElementById('nav');
+burger.onclick=()=>{const open=nav.classList.toggle('open');burger.setAttribute('aria-expanded',open)};
+nav.querySelectorAll('a').forEach(a=>a.onclick=()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded','false')});
+
+// estimator
+(function(){
+ const state={pages:1,parts:1,fixes:0,anim:'none'};
+ const limits={pages:[1,20],parts:[1,10],fixes:[0,30]};
+ const outs={pages:document.getElementById('pages-out'),parts:document.getElementById('parts-out'),fixes:document.getElementById('fixes-out')};
+ const units={pages:'ページ',parts:'点',fixes:'か所'};
+ const totalEl=document.getElementById('est-total-num');
+ const breakEl=document.getElementById('est-break');
+ const capEl=document.getElementById('est-cap');
+ const partsBox=document.getElementById('parts-count');
+ const yen=n=>n.toLocaleString('ja-JP')+'円';
+ let shown=15000,raf=null;
+ function animateTo(target){
+  if(reduced){shown=target;totalEl.textContent=target.toLocaleString('ja-JP');return}
+  cancelAnimationFrame(raf);
+  const from=shown,start=performance.now(),dur=450;
+  const tick=t=>{
+   const k=Math.min(1,(t-start)/dur),e=1-Math.pow(1-k,3);
+   shown=Math.round(from+(target-from)*e);
+   totalEl.textContent=shown.toLocaleString('ja-JP');
+   if(k<1)raf=requestAnimationFrame(tick);
+  };
+  raf=requestAnimationFrame(tick);
+ }
+ function calc(){
+  const rows=[];
+  const base=15000+(state.pages-1)*5000;
+  rows.push([state.pages===1?'LPコーディング 1ページ':'コーディング '+state.pages+'ページ',base]);
+  let anim=0,capped=false;
+  if(state.anim==='scroll'){anim=4000;rows.push(['スクロールアニメーション一式',anim])}
+  else if(state.anim==='parts'){
+   anim=state.parts*2000;
+   if(anim>8000){anim=8000;capped=true;rows.push(['アニメーション全部入りパック（上限）',anim])}
+   else rows.push(['動く部品 '+state.parts+'点',anim]);
+  }
+  else if(state.anim==='all'){anim=8000;rows.push(['アニメーション全部入りパック',anim])}
+  let fix=0;
+  if(state.fixes>0){
+   fix=5000+Math.max(0,state.fixes-3)*1500;
+   rows.push(['小さな修正 '+state.fixes+'か所',fix]);
+  }
+  capEl.classList.toggle('on',capped);
+  breakEl.innerHTML=rows.map(r=>'<li><span>'+r[0]+'</span><b>'+yen(r[1])+'</b></li>').join('');
+  animateTo(base+anim+fix);
+ }
+ document.querySelectorAll('[data-step]').forEach(btn=>{
+  btn.onclick=()=>{
+   const [key,d]=btn.dataset.step.split(':');
+   const [min,max]=limits[key];
+   state[key]=Math.min(max,Math.max(min,state[key]+Number(d)));
+   outs[key].innerHTML=state[key]+' <small>'+units[key]+'</small>';
+   calc();
+  };
+ });
+ document.querySelectorAll('input[name="anim"]').forEach(r=>{
+  r.onchange=()=>{state.anim=r.value;partsBox.classList.toggle('on',r.value==='parts');calc()};
+ });
+ calc();
+})();
+
+</script><script>document.querySelectorAll(".work").forEach(function(card){card.addEventListener("click",function(e){if(e.target.closest("a"))return;var link=card.querySelector("a[href]");if(link)location.href=link.getAttribute("href");});});</script>
+</body></html>
